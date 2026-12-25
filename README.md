@@ -8,6 +8,12 @@
 2. 到 Settings → Pages，Source 選 **Deploy from a branch**，Branch 選 `main`、資料夾選 `/ (root)`，按 Save。
 3. 等一兩分鐘，網址是 `https://你的帳號.github.io/專案名稱/`。
 
+## 更新資料
+
+1. 改 `tools/build_cards.py`（不要直接改 `cards.json`）。
+2. 執行 `python3 tools/build_cards.py`，程式會檢查地點和條件有沒有寫錯。
+3. commit 並 push。
+
 ## 檔案
 
 | 檔案 | 用途 |
