@@ -182,11 +182,12 @@ card('yuanta','元大','世界卡','現金',[['元大銀行','https://www.yuanta
 NC='711 fami hilife okm px'
 card('ileo','第一','iLEO 信用卡','現金',[['第一銀行','https://card.firstbank.com.tw/sites/card/zh_TW/1565697445348'],['Money101','https://www.money101.com.tw/blog/ileo%E4%BF%A1%E7%94%A8%E5%8D%A1'],['理享人生','https://lixianglife.net/creditcard/37691/']],'#cfe0fb','指定通路 2% 要綁行動支付才有，電信、旅行社、航空也算。海外實體店另有 1% 加碼，這裡不計入。新戶另有限時加碼，這裡不計入。',
  [R(.5,'*',pay=A,lab='一般消費',e='12-31'),R(.5,'sea',lab='海外一般消費',e='12-31'),R(1.5,'*',sl='b',pay='line jko',lab='LINE Pay／街口加碼',cap=500,per='期',e='12-31'),R(1.5,'momo shopee pchome books eslite watsons cosmed poya netflix chatgpt apple fp ue kkday klook',sl='b',pay='apay',lab='指定通路加碼',cap=500,per='期',e='12-31'),R(1.5,'sea',sl='b',lab='外幣消費加碼',cap=500,per='期',e='12-31'),R(1,'*',sl='c',pay='line jko apay',q='ileo',lab='單筆滿千加碼',cap=200,per='期',min=1000,e='12-31')],'2027 年的回饋還沒查到公告')
-card('aovc','星展','傳說對決聯名卡','現金積點',[['星展銀行','https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html'],['CreditCards','https://creditcards.com.tw/creditcard/dbs-credit-card-recommend/']],'#e4d0f7','指定通路超過 40 個，另有遊戲儲值、售票、速食等，名單請看官網。LINE Pay 是否加碼，各來源說法不同，這裡不計入。加碼上限 2026 年是每月 300 點，2027 年上半年是 500 點。',
- [R(.2,'*',pay=A,lab='國內一般消費',e=H1),R(1.2,'*',pay=A,q='aov',lab='國內一般消費',e='12-31'),R(1,'*',pay=A,q='aov',lab='國內一般消費',s='01-01',e=H1),R(8.8,'shopee taobao ue fp netflix',sl='b',q='aov',lab='精選通路加碼',cap=300,e='12-31'),R(9,'shopee taobao ue fp mcd netflix',sl='b',q='aov',lab='精選通路加碼',cap=500,s='01-01',e=H1),
-  R(2.5,'sea',q='aov',lab='海外一般消費',e='12-31'),R(1,'sea',lab='海外一般消費',s='01-01',e=H1),R(4,'jp kr',sl='b',lab='指定國家實體店加碼',cap=500,s='01-01',e=H1)])
+card('aovc','星展','傳說對決聯名卡','現金積點',[['星展銀行','https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html'],['寶可孟','https://pokem.tw/dbs-aovcard-intro/']],'#e4d0f7','指定通路超過 40 個，另有遊戲儲值、售票、速食等，名單請看官網。LINE Pay 從 2026 下半年起不再加碼。',
+ [R(.2,'*',pay=A,lab='國內一般消費',e=H1),R(1,'*',pay=A,q='aov',lab='國內一般消費',e=H1),R(9,'shopee taobao ue fp mcd netflix',sl='b',q='aov',lab='精選通路加碼',cap=500,e=H1),R(1,'sea',lab='海外一般消費',e=H1),R(4,'jp kr',sl='b',q='aov',lab='指定國家實體店加碼',cap=500,e=H1)])
+card('everyday','星展','everyday 威士御璽卡','活利積分',[['星展銀行','https://www.dbs.com.tw/personal-zh/cards/everyday/index.html'],['寶可孟','https://pokem.tw/dbs-2026-cards-guide/']],'#ffd0c9','每 25 元積 1 點，這裡以 1,000 點折 40 元換算成 %。Netflix、Disney+、YouTube、Spotify、iTunes 是 10 倍積分。換刷卡金最少要 5,000 點。主要好處是停車：當月有刷，次月可用積分折抵台灣聯通停車；當月滿 2 萬元，次月每天 2 小時。舊的 everyday 鈦金卡已停發，一般消費積分相同，官網沒有列出影音 10 倍。',
+ [R(.16,'* sea',pay=A,lab='一般消費',e='12-31'),R(1.6,'netflix',lab='影音串流 10 倍積分',e='12-31')],'2027 年的回饋還沒查到公告')
 card('eco','星展','eco 永續卡','現金積點',[['星展銀行','https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html'],['市場先生','https://rich01.com/dbs-eco-card-review/']],'#cdeccf','Tesla 充電、Gogoro 電池資費等指定通路最高 10%。其他國家裡，泰國、新加坡、美洲、歐洲實體店也有 5%。',
- [R(1,'* sea',pay=A,lab='一般消費',e='12-31'),R(4,'jp kr',sl='b',lab='指定國家實體店加碼',cap=600,per='期',e='12-31')],'2027 年的回饋還沒查到公告')
+ [R(1,'711 fami hilife okm',pay='jko',lab='超商街口支付',e='12-31'),R(1,'* sea',pay=A,lab='一般消費',e='12-31'),R(4,'jp kr',sl='b',lab='指定國家實體店加碼',cap=600,per='期',e='12-31')],'2027 年的回饋還沒查到公告')
 card('emiao','兆豐','e秒刷鈦金卡','現金',[['Beurlife','https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html'],['懶人理財','https://lazymoney.tw/credit-cards/bank/mega']],'#d5dcf6','新戶首年網購另加 1%，這裡不計入。',
  [R(.5,'*',pay=A,lab='一般消費',e='12-31'),R(2.5,'shopee momo pchome coupang books',lab='網購',cap=200,per='期',e='12-31'),R(3,'shopee momo pchome coupang books',q='mebill',lab='網購',cap=240,per='期',e='12-31')],'2027 年的回饋還沒查到公告')
 card('bt21','兆豐','宇宙明星 BT21 卡','現金',[['兆豐銀行','https://www.megabank.com.tw/personal/credit-card/card/overview/bt21creditcard'],['CreditCards','https://creditcards.com.tw/creditcard/mobile-payment-credit-card/']],'#fbd3ea','行動支付包含 Apple Pay、Google Pay、LINE Pay、街口、台灣 Pay。',
@@ -237,6 +238,12 @@ card('picard','玉山','Pi 拍錢包信用卡','P 幣',[['貓的碎碎念','http
 card('kgeslite','凱基','誠品聯名卡','現金積點',[['凱基銀行','https://www.kgibank.com.tw/webpages/eslite-credit-card/index.html'],['Beurlife','https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html']],'#efe0c8','誠品店內加碼不含分期。',[R(.3,'* sea',pay=A,lab='一般消費',e='12-31'),R(2,'* sea',sl='b',q='kges',pay=A,lab='自動扣繳加碼',cap=400,per='期',e='12-31'),R(3.7,'eslite',sl='c',q='eslg',lab='誠品店內加碼（金卡）',cap=1400,e='12-31'),R(4.7,'eslite',sl='c',q='eslb',lab='誠品店內加碼（黑卡）',cap=4200,e='12-31')],'2027 年的回饋還沒查到公告')
 card('allme','中國信託','ALL ME 卡','中信點數',[['中國信託','https://www.ctbcbank.com/content/dam/minisite/long/creditcard/ALLME/promotions.html'],['Beurlife','https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html']],'#cfe9f7','分期沒有回饋。露天市集、PChome 旅遊也有 3%。其他消費的回饋請看官網。',[R(3,'pchome',lab='PChome',cap=450,e='12-31')],'2027 年的回饋還沒查到公告')
 
+# 官網頁面看得到、期限寫到 2026 年底，沒有 2027 年內容的卡
+SEEN='uniopen allme fbj kgi kgeslite laidian ileo eco bt21 lito panda botgreen lxcard dawayc ctsogo fbmomo kanag kanab mylocard mygo hnwebc everyday'.split()
+for c in C:
+    if c['id'] in SEEN:c['af']='官網目前只公告到 2026/12/31'
+    elif c.get('af')=='2027 年的回饋還沒查到公告':c['af']='官網到年底的期限' if 0 else '還沒在官網找到這張卡的期限與 2027 年回饋'
+    if c['id']=='yuanta':c['af']='官網目前只公告到 2027 年 1 月的結帳日'
 WEB='ctsogo ctline panda emiao lohasc sensec skhuan botgreen tbbmazu ubmc picard'.split()
 for c in C:c['ok']=int(c['id'] not in WEB)
 assert set(WEB)<={c['id'] for c in C}
