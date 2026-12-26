@@ -131,11 +131,16 @@ dialog{border:4px solid var(--ol);background:var(--panel);color:var(--ink);paddi
 .need{margin:8px 0 0;font-size:15px}.need b{font-weight:900}.det{margin-top:14px;border-top:3px solid var(--line)}.det>summary{min-height:48px;align-content:center;font-weight:900;cursor:pointer}
 .fbar{display:flex;gap:16px;align-items:center;margin-bottom:12px}.fbar .ghost{min-height:46px;text-align:left;padding:0 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fbar .txt{margin:0;flex:none}
 .todo1{margin-top:14px}.todo1>summary{border:3px solid var(--ol);border-radius:16px;background:light-dark(#e8f6ff,#33407c);min-height:50px;padding:8px 14px;align-content:center;font-weight:900;cursor:pointer}
+.bill{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.bill label{font-size:15px;font-weight:700}.bill select{width:100%;margin-top:3px}
+.mon{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 10px}.mon button{width:46px;height:46px;border:3px solid var(--ol);border-radius:50%;background:var(--panel);font-size:24px;font-weight:900;line-height:1}.mon button:disabled{opacity:.3}.mon b{font-weight:900;min-width:7em;text-align:center}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.sum div{background:light-dark(#fff0b3,#5d4d2a);border-radius:14px;padding:8px 10px}.sum dt{font-size:14px}.sum dd{margin:0;font-size:20px;line-height:1.3}
+.bars{display:grid;gap:10px;margin-bottom:16px}.bars p{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:15px}.bars b{font-weight:700}.bars i{flex:1 0 100%;height:12px;border-radius:9px;background:light-dark(#e3def0,#463e78);overflow:hidden}.bars u{display:block;height:100%;background:var(--pop);border-radius:9px}
+#copts{display:grid;gap:4px;margin:10px 0 14px}#copts input{flex:none}#copts .chk{align-items:flex-start;padding:6px 0}#copts small{display:block;font-weight:500;font-size:14px;color:var(--dim)}#dues{margin:0 0 14px;font-weight:700}#cget{color:#2b2340}
 #goadd{margin-top:14px;position:relative;z-index:3}
 #exp,#logbox{border:3px solid var(--ol);border-radius:18px;padding:4px 16px;margin:18px 0 0}#exp{background:light-dark(#fff0b3,#5d4d2a)}#exp summary,#logbox summary{min-height:44px;align-content:center;font-weight:900;cursor:pointer}
 #exp ul,#logl{list-style:none;margin:0;padding:0 0 10px;display:grid;gap:10px}#exp small,#logl small{display:block;font-size:14px;font-weight:500}#logl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}#logl .txt{margin:0}
 #log1{margin-top:16px}.quota{margin-top:14px;display:grid;gap:10px}.quota p{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:15px}.quota i{flex:1 0 100%;height:12px;border:2px solid var(--ol);border-radius:9px;overflow:hidden;background:var(--panel)}.quota u{display:block;height:100%;background:var(--pop)}
-.dg{border-radius:26px;max-width:440px;width:calc(100% - 32px)}.dg .sel,.dg .main,.dg textarea{width:100%;box-sizing:border-box}.dg textarea{border:3px solid var(--ol);border-radius:14px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;resize:vertical;margin-bottom:12px}.fl{display:block;font-weight:700;margin:12px 0 4px}.lk{display:grid;place-items:center;color:var(--ink);text-decoration:none;margin-top:10px;box-sizing:border-box}
+.dg{border-radius:26px;max-width:440px;width:calc(100% - 32px)}.main.lk{display:grid;place-items:center}.dg .sel,.dg .main,.dg textarea{width:100%;box-sizing:border-box}.dg textarea{border:3px solid var(--ol);border-radius:14px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;resize:vertical;margin-bottom:12px}.fl{display:block;font-weight:700;margin:12px 0 4px}.lk{display:grid;place-items:center;color:var(--ink);text-decoration:none;margin-top:10px;box-sizing:border-box}
 #sheet{margin:auto auto 0;width:100%;max-width:640px;height:min(86vh,720px);border-radius:28px 28px 0 0;padding:18px 18px 0;overflow:hidden}
 #sheet[open]{display:flex;flex-direction:column;animation:up .38s cubic-bezier(.3,1.4,.5,1)}@keyframes up{from{translate:0 100%}}
 @media(min-width:760px){#sheet{margin:auto;border-radius:28px}}
@@ -153,20 +158,22 @@ dialog{border:4px solid var(--ol);background:var(--panel);color:var(--ink);paddi
 <div class="filt" id="filt" hidden><select id="fbank" aria-label="銀行"></select><select id="fpay" aria-label="付款方式"></select><input id="fdate" type="date" aria-label="刷卡日期"><label class="chk" id="fk"><input id="noreg" type="checkbox">不用登錄的</label></div>
 <ol class="rank" id="rank"></ol><section id="past" hidden aria-labelledby="pasth"><h3 id="pasth"></h3><p class="old" id="pastn"></p><ul id="pastl"></ul><details id="pastd" hidden><summary id="pastt"></summary><ul id="pastm"></ul></details></section><p class="old" id="fold"></p></section></main>
 <section class="w" id="my" hidden><h2 id="mh"></h2><p class="old" id="mp"></p><p id="nomem" class="warn" hidden>這個瀏覽器沒辦法記住你的卡，請用備份碼保存。</p>
-<ul id="mlist"></ul>
+<p class="nb" id="dues" hidden></p><ul id="mlist"></ul>
 <details id="addbox"><summary id="addt">加入我的卡</summary><div class="addrow"><select class="sel" id="cbank" aria-label="銀行"></select><select class="sel" id="ccard" aria-label="信用卡"></select><button class="main" id="cadd" type="button">加入這張</button></div></details>
 <details id="exp" hidden><summary id="expt"></summary><ul id="expl"></ul></details>
-<details id="logbox" hidden><summary id="logt"></summary><ul id="logl"></ul><p class="old">依帳單週期計算的上限，這裡用每月 1 日到月底估算。</p></details>
+<details id="logbox" hidden><summary id="logt"></summary><div class="mon"><button type="button" id="mprev" aria-label="上個月">‹</button><b id="mname" aria-live="polite"></b><button type="button" id="mnext" aria-label="下個月">›</button></div><div id="mstat"></div><ul id="logl"></ul><p class="old">依帳單計算的上限，有填結帳日就照結帳日算，沒填的用每月 1 日到月底估算。記錄只存在這個瀏覽器，備份碼不包含。</p></details>
+<button class="ghost" id="cal" type="button">把提醒加到行事曆</button>
 <button class="ghost" id="bk" type="button">備份／還原我的卡</button></section>
 <section class="w" id="all" hidden><h2 id="ah"></h2><p class="old">沒有列到的卡，不代表沒有優惠。</p><div class="cards" id="alist"></div></section>
-<footer><div class="w"><p id="upd"></p><p>內容整理自銀行官網與公開網站，權益會變動，也可能有店家排除條款，刷卡前請以發卡銀行公告為準。點數以 1 點 = 1 元估算。</p><p>卡片的表情跟著回饋變：4% 以上眼睛發亮，2% 以上微笑，不到 2% 打瞌睡。這裡只比較回饋，不是辦卡或理財建議。卡面是示意圖，不是銀行的真實卡面。你選的卡、答案和消費記錄只存在這個瀏覽器，不會上傳。請勿輸入卡號。</p></div></footer>
+<footer><div class="w"><p id="upd"></p><p>內容整理自銀行官網與公開網站，權益會變動，也可能有店家排除條款，刷卡前請以發卡銀行公告為準。點數以 1 點 = 1 元估算。</p><p>卡片的表情跟著回饋變：4% 以上眼睛發亮，2% 以上微笑，不到 2% 打瞌睡。這裡只比較回饋，不是辦卡或理財建議。卡面是示意圖，不是銀行的真實卡面。你選的卡、答案、帳單日和消費記錄只存在這個瀏覽器，不會上傳。請勿輸入卡號。</p></div></footer>
 <nav aria-label="主選單"><div role="tablist">
 <button type="button" role="tab" data-tab="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>刷哪張</button>
 <button type="button" role="tab" data-tab="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"><path d="M3 7.500A2.500 2.500 0 0 1 5.500 5H18v3h1.500A1.500 1.500 0 0 1 21 9.500v8a1.500 1.500 0 0 1-1.500 1.500h-14A2.500 2.500 0 0 1 3 16.500z"/><path d="M16 12h5v3.500h-5z"/></svg>我的卡</button>
 <button type="button" role="tab" data-tab="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M5.500 5h13M3 12.500h18"/></svg>收錄卡片</button></div></nav>
 <dialog id="sheet" aria-label="選擇地點"><div class="shead"><input id="sq" type="search" placeholder="搜尋店名，例如 小七、好市多" aria-label="搜尋地點" autocomplete="off"><button type="button" id="sx">關閉</button></div><div class="sbody" id="sb"></div></dialog>
 <dialog id="rdlg" class="dg" aria-labelledby="rt1"><h2 id="rt1">回報錯誤</h2><p id="rinfo"></p><label class="fl" for="rk">哪裡不對</label><select class="sel" id="rk"><option>回饋百分比不對</option><option>回饋上限不對</option><option>期限或活動已變更</option><option>這家店不適用</option><option>資格條件不對</option><option>其他</option></select><label class="fl" for="rn">補充說明</label><textarea id="rn" rows="3" placeholder="正確的內容，或銀行公告的網址"></textarea><button class="main" id="rcopy" type="button">複製回報內容</button><a class="ghost lk" id="rgh" target="_blank" rel="noopener" hidden>到 GitHub 回報</a><p class="old" id="rh2"></p><textarea id="rout" readonly rows="4" aria-label="回報內容" hidden></textarea><button class="txt" id="rx" type="button">關閉</button></dialog>
-<dialog id="bdlg" aria-labelledby="bh"><h2 id="bh">備份碼</h2><div id="bout"><p id="bnow"></p><textarea id="bcode" readonly rows="3" aria-label="我的備份碼"></textarea><button class="main" id="bcopy" type="button">複製備份碼</button></div><h3><label for="bin">用備份碼還原</label></h3><textarea id="bin" rows="3" placeholder="貼上備份碼" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="ghost" id="bload" type="button">還原</button><p id="bmsg" role="status"></p><p class="old">備份碼記的是卡片名稱和條件答案，沒有卡號，也不含消費記錄。還原時會和現有的卡合併。改了卡片或答案後，要重新複製一次。</p><button class="txt" id="bx" type="button">關閉</button></dialog>
+<dialog id="cdlg" class="dg" aria-labelledby="ch"><h2 id="ch">把提醒加到行事曆</h2><p>選好後會產生一個行事曆檔案，用手機的行事曆打開就能加入。</p><div id="copts"></div><a class="main lk" id="cget" download="card-reminders.ics">下載行事曆檔案</a><button class="ghost" id="cshare" type="button" hidden>用分享傳到行事曆</button><p id="cmsg" role="status"></p><p class="old">檔案裡有卡片名稱和日期，沒有卡號。之後改了日期要重新加入，請先刪掉舊的提醒。提醒時間可能依你的行事曆設定而不同。</p><button class="txt" id="cx" type="button">關閉</button></dialog>
+<dialog id="bdlg" aria-labelledby="bh"><h2 id="bh">備份碼</h2><div id="bout"><p id="bnow"></p><textarea id="bcode" readonly rows="3" aria-label="我的備份碼"></textarea><button class="main" id="bcopy" type="button">複製備份碼</button></div><h3><label for="bin">用備份碼還原</label></h3><textarea id="bin" rows="3" placeholder="貼上備份碼" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="ghost" id="bload" type="button">還原</button><p id="bmsg" role="status"></p><p class="old">備份碼記的是卡片名稱、條件答案和帳單日，沒有卡號，也不含消費記錄。還原時會和現有的卡合併。改了卡片或答案後，要重新複製一次。</p><button class="txt" id="bx" type="button">關閉</button></dialog>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">加到手機桌面</h2><h3>iPhone（Safari）</h3><ol><li>用 Safari 打開這個頁面的連結</li><li>點瀏覽器的「分享」</li><li>選「加入主畫面」，再點「加入」</li></ol><h3>Android（Chrome）</h3><ol><li>用 Chrome 打開這個頁面的連結</li><li>點右上角「⋮」</li><li>選「加到主畫面」或「安裝應用程式」</li></ol><p>在 LINE 或 Facebook 裡打開的話，請先選「用瀏覽器開啟」。</p><button class="main" id="ok" type="button">知道了</button></dialog>
 <script>
 {
@@ -175,18 +182,21 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const PAY={card:'直接刷卡',line:'LINE Pay',jko:'街口支付',tspay:'台新 Pay',pxpay:'全支付',apay:'Apple Pay／Google Pay',pi:'Pi 拍錢包',icash:'icash Pay'};
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const ymd=s=>{const[y,m,d]=s.split('-');return `${y}/${+m}/${+d}`},f1=n=>String(Math.round(n*100)/100),nf=n=>Math.round(n).toLocaleString('en-US');
+// 結帳日 c、繳費日 d，1 到 31，0 是沒填
+const okDay=n=>Number.isInteger(+n)&&+n>=1&&+n<=31?+n:0,okBill=x=>{const b={c:okDay(x?.c),d:okDay(x?.d)};return b.c||b.d?b:null};
 // 只收格式正確的內容，存檔壞掉時用預設值，不會整頁空白
-function clean(v){const o=x=>x&&typeof x=='object'&&!Array.isArray(x)?x:{},l=x=>Array.isArray(x)?x:[],s=x=>typeof x=='string',w=o(v),r={cat:'dept',place:'skm',amt:'3000',cards:[],ans:{},fav:[],log:[]};
+function clean(v){const o=x=>x&&typeof x=='object'&&!Array.isArray(x)?x:{},l=x=>Array.isArray(x)?x:[],s=x=>typeof x=='string',w=o(v),r={cat:'dept',place:'skm',amt:'3000',cards:[],ans:{},fav:[],log:[],bill:{}};
  for(const k of['cat','place'])if(s(w[k]))r[k]=w[k];if(w.tab=='calc'&&s(w.ccat)&&s(w.cplace)){r.cat=w.ccat;r.place=w.cplace}if(w.amt!=null&&Number.isFinite(+w.amt))r.amt=String(w.amt);
  r.cards=[...new Set(l(w.cards).filter(s))];r.fav=[...new Set(l(w.fav).filter(s))];for(const[k,x]of Object.entries(o(w.ans)))if(x===0||x===1)r.ans[k]=x;
+ for(const[k,x]of Object.entries(o(w.bill))){const b=okBill(x);if(b)r.bill[k]=b}
  r.log=l(w.log).filter(x=>x&&s(x.c)&&s(x.p)&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.a>0&&x.g>=0&&x.u&&typeof x.u=='object');return r}
 let D=null,S=clean(ls.get('cards.v1',{})),date=today(),fpay='',tabn='find',view='',detOpen=false,askOpen=false;const openC=new Set();
 const save=()=>ls.set('cards.v1',S);
 // 備份碼：卡片 id 與條件答案，尾端 4 碼檢查有沒有貼漏
 const chk=s=>{let n=7;for(const c of s)n=(n*31+c.charCodeAt(0))%1679616;return n.toString(36).padStart(4,'0')};
-const mkCode=()=>{const k=v=>Object.keys(S.ans).filter(i=>S.ans[i]===v).join('.'),b=btoa([S.cards.join('.'),k(1),k(0)].join('|')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'CARD1-'+b+chk(b)};
+const mkCode=()=>{const k=v=>Object.keys(S.ans).filter(i=>S.ans[i]===v).join('.'),b=btoa([S.cards.join('.'),k(1),k(0),S.cards.filter(i=>S.bill[i]).map(i=>[i,S.bill[i].c,S.bill[i].d].join('~')).join('.')].join('|')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'CARD1-'+b+chk(b)};
 function rdCode(t){const m=/CARD1-([\w-]+)/.exec(t.replace(/\s/g,''));if(!m)return null;const b=m[1].slice(0,-4);if(chk(b)!=m[1].slice(-4))return null;
- try{const[c,y,n]=atob(b.replace(/-/g,'+').replace(/_/g,'/')).split('|').map(x=>x?x.split('.'):[]);return{c,y,n}}catch{return null}}
+ try{const[c,y,n,bl=[]]=atob(b.replace(/-/g,'+').replace(/_/g,'/')).split('|').map(x=>x?x.split('.'):[]);return{c,y,n,b:bl}}catch{return null}}
 const catOf=i=>D.places.find(c=>c.id==i)||D.places[0];
 const place=i=>{for(const c of D.places)for(const p of c.p)if(p.id==i)return p};
 const pays=p=>['card',...String(p.w||'').split(' ').filter(Boolean)];
@@ -195,8 +205,12 @@ const fits=(r,p,d,pay)=>{const dt=new Date(d+'T00:00:00Z');
  return !(r.ex||[]).includes(p.id)&&(r.at.includes(p.id)||(p.sea?r.at.includes('sea'):r.at.includes('*')))&&(r.pay.includes('*')||r.pay.includes(pay)||(pay=='card'&&r.pay.includes('phys'))||(pay=='apay'&&r.pay.includes('card')))&&(!r.s||d>=r.s)&&(!r.e||d<=r.e)&&(!r.dow||r.dow.includes(dt.getUTCDay()))&&(!r.even||dt.getUTCDate()%2==0)};
 // 同一組 sl 取最好的一條，不同組相加
 const slot=r=>r.g||r.sl;
-const span=(d,per)=>{if(per=='季')return d.slice(0,4)+'q'+Math.ceil(+d.slice(5,7)/3);if(per=='週'){const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)}return d.slice(0,7)};
-const used=(c,r,d)=>{let n=0;for(const x of S.log)if(x.c==c.id&&span(x.d,r.per)==span(d,r.per))n+=+x.u[slot(r)]||0;return n};
+const iso=t=>t.toISOString().slice(0,10),plus=(d,n)=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return iso(t)};
+const addM=(ym,n)=>iso(new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7)-1+n,1))).slice(0,7),dayIn=(ym,n)=>ym+'-'+String(Math.min(n,new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7),0)).getUTCDate())).padStart(2,'0');
+const nextDay=(n,from)=>{const a=dayIn(from.slice(0,7),n);return a>=from?a:dayIn(addM(from.slice(0,7),1),n)};
+// 上限的計算區間；「期」有填結帳日時，結帳日隔天起算下一期
+const span=(d,per,cl)=>{const ym=d.slice(0,7);if(per=='季')return d.slice(0,4)+'q'+Math.ceil(+d.slice(5,7)/3);if(per=='週'){const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return iso(t)}return per=='期'&&cl&&d>dayIn(ym,cl)?addM(ym,1):ym};
+const used=(c,r,d)=>{const cl=S.bill[c.id]?.c;let n=0;for(const x of S.log)if(x.c==c.id&&span(x.d,r.per,cl)==span(d,r.per,cl))n+=+x.u[slot(r)]||0;return n};
 function evalPay(c,p,d,pay,ok,amt){
  if(p.only&&!p.only.includes(c.id))return null;
  const by={};
@@ -298,9 +312,34 @@ function panel(){const r=deck[cur],p=nowPlace(),el=$('panel');if(!r){el.innerHTM
 // 這張卡在這裡會用到的上限，已經用掉多少
 function quota(c,p){const m=new Map(),put=r=>{const o=m.get(slot(r));if(!o||r.cap>o.cap)m.set(slot(r),r)},d=p?date:today();
  if(p){for(const y of pays(p))for(const r of c.rules)if(r.cap&&fits(r,p,date,y)&&(r.q||[]).every(i=>S.ans[i]===1))put(r)}else for(const r of c.rules)if(r.cap&&(!r.s||r.s<=d)&&(!r.e||r.e>=d)&&(r.q||[]).every(i=>S.ans[i]===1))put(r);
- const a=[...m.values()].map(r=>[r,used(c,r,d)]).filter(x=>x[1]>0);return a.length?`<div class="quota">${a.map(([r,n])=>`<p><b>${esc(r.lab)}</b><span>${{月:'本月',期:'本期',季:'本季',週:'本週'}[r.per]}已拿 ${f1(n)}／${nf(r.cap)} 元</span><i><u style="width:${Math.min(100,n/r.cap*100)}%"></u></i></p>`).join('')}</div>`:''}
-function logs(){const a=[...S.log].sort((x,y)=>y.d<x.d?-1:1);$('logbox').hidden=!a.length;$('logt').textContent=`消費記錄 ${a.length} 筆`;
- $('logl').innerHTML=a.map(x=>{const c=D.cards.find(c=>c.id==x.c);return `<li><span><b>${esc(ymd(x.d))} ${esc(place(x.p)?.n||'')}</b><small>${esc(c?c.b+c.n:'已移除的卡')}・刷 ${nf(x.a)} 元・回饋 ${f1(x.g)} 元</small></span><button type="button" class="txt" data-lx="${S.log.indexOf(x)}">刪除</button></li>`}).join('')}
+ const a=[...m.values()].map(r=>[r,used(c,r,d)]).filter(x=>x[1]>0);return a.length?`<div class="quota">${a.map(([r,n])=>`<p><b>${esc(r.lab)}</b><span>${{月:'本月',期:'本期',季:'本季',週:'本週'}[r.per]}已拿 ${f1(n)}／${nf(r.cap)} 元${r.cap-n>.5?`，約還能刷 ${nf((r.cap-n)/r.r*100)} 元`:'，已到上限'}</span><i><u style="width:${Math.min(100,n/r.cap*100)}%"></u></i></p>`).join('')}</div>`:''}
+let lm='';
+function logs(){const now=today().slice(0,7),ms=S.log.map(x=>x.d.slice(0,7)).sort(),lo=ms[0]||now,hi=ms.length&&ms.at(-1)>now?ms.at(-1):now;$('logbox').hidden=!S.log.length;if(!lm||lm<lo||lm>hi)lm=now;
+ const tot=a=>[a.reduce((n,x)=>n+x.a,0),a.reduce((n,x)=>n+x.g,0)],a=S.log.filter(x=>x.d.startsWith(lm)).sort((x,y)=>y.d<x.d?-1:y.d>x.d?1:0),[sa,sg]=tot(a),[ta,tg]=tot(S.log.filter(x=>x.d.startsWith(now))),nm=i=>{const c=D.cards.find(c=>c.id==i);return c?c.b+' '+c.n:'已移除的卡'};
+ $('logt').textContent=`消費記錄：${+now.slice(5)} 月刷 ${nf(ta)} 元，拿回 ${nf(tg)} 元`;$('mname').textContent=`${lm.slice(0,4)} 年 ${+lm.slice(5)} 月`;$('mprev').disabled=lm<=lo;$('mnext').disabled=lm>=hi;
+ const by={};for(const x of a){const o=by[x.c]||(by[x.c]=[0,0,0]);o[0]+=x.a;o[1]+=x.g;o[2]++}const top=Object.entries(by).sort((x,y)=>y[1][1]-x[1][1]),mx=Math.max(...top.map(x=>x[1][1]),.01);
+ $('mstat').innerHTML=a.length?`<dl class="sum"><div><dt>刷了</dt><dd class="num">${nf(sa)}</dd></div><div><dt>拿回</dt><dd class="num">${nf(sg)}</dd></div><div><dt>平均回饋</dt><dd class="num">${f1(sg/sa*100)}%</dd></div></dl><h4>各卡拿回多少</h4><div class="bars">${top.map(([i,o])=>`<p><b>${esc(nm(i))}</b><span>${f1(o[1])} 元（${o[2]} 筆，刷 ${nf(o[0])} 元）</span><i><u style="width:${o[1]/mx*100}%"></u></i></p>`).join('')}</div>`:'<p>這個月沒有記錄。</p>';
+ $('logl').innerHTML=a.map(x=>`<li><span><b>${esc(ymd(x.d))} ${esc(place(x.p)?.n||'')}</b><small>${esc(nm(x.c))}・刷 ${nf(x.a)} 元・回饋 ${f1(x.g)} 元</small></span><button type="button" class="txt" data-lx="${S.log.indexOf(x)}">刪除</button></li>`).join('')}
+// 行事曆：繳費日每月重複；登錄每月 1 日提醒；到期日同一天的合成一則
+const myCards=()=>D.cards.filter(c=>S.cards.includes(c.id));
+function calData(){const t=today(),cs=myCards(),due=cs.filter(c=>S.bill[c.id]?.d),reg={};let rn=0;
+ // 有寫開放日的（例如「15 日 10:00 開放」）在那天提醒，其他的在每月 1 日
+ for(const c of cs)for(const i of cardQs(c))if(D.questions[i].k=='reg'&&S.ans[i]!==0){const q=D.questions[i].s,n=+(/(\d+) 日 [\d:]+ 開放/.exec(q)||[0,1])[1],u=c.rules.filter(x=>(x.q||[]).includes(i)).map(x=>x.e||'9').sort().pop();if(u<nextDay(n,t))continue;const o=reg[n]||(reg[n]={l:[],u:''});o.l.push(`${c.b} ${c.n}：${q}`);if(u>o.u)o.u=u;rn++}
+ const end={};for(const c of cs)for(const x of c.rules)if(x.e&&x.e>=t&&!c.rules.some(n=>n.sl==x.sl&&(!n.e||n.e>x.e)&&n.at.some(a=>x.at.includes(a))))((end[x.e]||(end[x.e]={}))[c.id]||(end[x.e][c.id]=[c.b+' '+c.n,new Set()]))[1].add(x.lab);
+ return{due,reg,rn,end:Object.entries(end).sort()}}
+function ics(on){const d=calData(),t=today(),es=x=>x.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),z=x=>x.replace(/-/g,''),out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//card-picker//reminders//ZH','CALSCALE:GREGORIAN','METHOD:PUBLISH'],st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ const ev=(id,day,sum,desc,alarm,rule)=>out.push('BEGIN:VEVENT',`UID:${id}@card-picker`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${z(day)}`,`DTEND;VALUE=DATE:${z(plus(day,1))}`,...(rule?['RRULE:'+rule]:[]),'SUMMARY:'+es(sum),'DESCRIPTION:'+es(desc),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+es(sum),'TRIGGER:'+alarm,'END:VALARM','END:VEVENT');
+ if(on.due)for(const c of d.due){const n=S.bill[c.id].d,ds=[];for(let k=28;k<=n;k++)ds.push(k);ev('due-'+c.id,nextDay(n,t),`繳卡費：${c.b} ${c.n}`,'3 天前提醒。金額和實際繳款期限請看銀行帳單，遇到假日可能不同。','-P2DT15H','FREQ=MONTHLY;'+(n>28?`BYMONTHDAY=${ds.join(',')};BYSETPOS=-1`:`BYMONTHDAY=${n}`))}
+ if(on.reg)for(const[n,o]of Object.entries(d.reg))ev('reg-'+n,nextDay(+n,t),'信用卡活動登錄',o.l.join('\n')+'\n有些活動只要登錄一次，做過就可以略過。名額和時間請看銀行公告。','PT9H',`FREQ=MONTHLY;BYMONTHDAY=${n}`+(o.u!='9'?`;UNTIL=${z(o.u)}`:''))
+ if(on.end)for(const[e,m]of d.end){const v=Object.values(m);ev('end-'+z(e),e,`信用卡優惠到期（${v.length} 張）`,v.map(([n,l])=>`${n}：${[...l].join('、')}`).join('\n')+'\n刷卡前請先看銀行的新公告。',e<plus(t,7)?'PT9H':'-P6DT15H')}
+ out.push('END:VCALENDAR');
+ // 每行最多 75 個位元組，超過要折行
+ const enc=new TextEncoder();return{n:out.filter(x=>x=='BEGIN:VEVENT').length,txt:out.map(l=>{let a='',n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>73){a+='\r\n ';n=1}a+=ch;n+=b}return a}).join('\r\n')+'\r\n'}}
+let calF=null;
+function calUp(){const on={};document.querySelectorAll('#copts input').forEach(x=>on[x.value]=x.checked);const o=ics(on),a=$('cget');calF=new File([o.txt],'card-reminders.ics',{type:'text/calendar'});if(a.href.startsWith('blob:'))URL.revokeObjectURL(a.href);if(o.n)a.href=URL.createObjectURL(calF);else a.removeAttribute('href');a.style.opacity=o.n?'':'.4';
+ let sh=false;try{sh=!!navigator.canShare?.({files:[calF]})}catch{}$('cshare').hidden=!o.n||!sh;$('cmsg').textContent=o.n?`會加入 ${o.n} 個提醒。`:'還沒有選到任何提醒。'}
+function calOpen(){const d=calData(),b=(v,t,n,s)=>`<label class="chk"><input type="checkbox" value="${v}"${n?' checked':' disabled'}><span>${t}<small>${s}</small></span></label>`;
+ $('copts').innerHTML=b('due','每月繳費日',d.due.length,d.due.length?`${d.due.length} 張卡，3 天前提醒`:'還沒填繳費日。到「我的卡」點開卡片就能填。')+b('reg','活動登錄',d.rn,d.rn?`每月 ${Object.keys(d.reg).join('、')} 日提醒，共 ${d.rn} 項`:'還沒查到你的卡之後有要登錄的活動')+b('end','優惠到期',d.end.length,d.end.length?`${d.end.map(x=>ymd(x[0])).slice(0,3).join('、')}${d.end.length>3?' 等':''}，7 天前提醒`:'沒有即將到期的優惠');calUp();$('cdlg').showModal()}
 // 30 天內到期、又沒有下一期資料的優惠
 function expiry(){const el=$('exp'),t=today(),z=new Date(t+'T00:00:00Z');z.setUTCDate(z.getUTCDate()+30);const lim=z.toISOString().slice(0,10),out=[];
  for(const c of D.cards.filter(c=>S.cards.includes(c.id))){const live=c.rules.filter(r=>(!r.s||r.s<=t)&&(!r.e||r.e>=t)),later=c.rules.some(r=>!r.e||r.e>lim);
@@ -334,8 +373,9 @@ function draw(keep){
 // 「我的卡」頁：加卡、一次答完條件、上限用量、記錄、備份
 function my(){const cs=S.cards.map(i=>D.cards.find(c=>c.id==i)).filter(Boolean),un=c=>cardQs(c).filter(i=>S.ans[i]===undefined).length,t=new Set(cs.flatMap(cardQs).filter(i=>S.ans[i]===undefined)).size;
  $('mh').textContent=cs.length?`我的 ${cs.length} 張卡`:'我的卡';$('mp').textContent=!cs.length?'加入你有的卡，再回答幾題，「刷哪張」就會算出你拿得到多少。':t?`還有 ${t} 題沒答。沒答的條件會先當作沒達成。`:'條件都回答了。情況有變時，回來改答案就好。';
- $('mlist').innerHTML=cs.map(c=>{const q=cardQs(c),n=un(c);return `<li><details data-c="${c.id}"${openC.has(c.id)?' open':''} style="${esc(skin(c))}"><summary><span class="av">${mug(3)}</span><span class="nm">${esc(c.b)} ${esc(c.n)}<small${n?' class="todo"':''}>${n?`還有 ${n} 題沒答`:q.length?`${q.length} 題都答了`:'沒有要回答的條件'}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>${q.length?QS(q):''}${quota(c)}${c.note?`<p class="nt">${esc(c.note)}</p>`:''}<button class="txt" type="button" data-del="${c.id}">移除這張卡</button></details></li>`}).join('');
- logs();expiry();save()}
+ $('mlist').innerHTML=cs.map(c=>{const q=cardQs(c),n=un(c);return `<li><details data-c="${c.id}"${openC.has(c.id)?' open':''} style="${esc(skin(c))}"><summary><span class="av">${mug(3)}</span><span class="nm">${esc(c.b)} ${esc(c.n)}<small${n?' class="todo"':''}>${n?`還有 ${n} 題沒答`:q.length?`${q.length} 題都答了`:'沒有要回答的條件'}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>${q.length?QS(q):''}<div class="bill">${[['c','結帳日'],['d','繳費日']].map(([k,t])=>`<label>${t}<select class="sel" data-bill="${k}"><option value="0">沒填</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}"${S.bill[c.id]?.[k]==i+1?' selected':''}>每月 ${i+1} 日</option>`).join('')}</select></label>`).join('')}</div>${quota(c)}${c.note?`<p class="nt">${esc(c.note)}</p>`:''}<button class="txt" type="button" data-del="${c.id}">移除這張卡</button></details></li>`}).join('');
+ const du=cs.filter(c=>S.bill[c.id]?.d).map(c=>[nextDay(S.bill[c.id].d,today()),c]).filter(x=>x[0]<=plus(today(),7)).sort((a,b)=>a[0]<b[0]?-1:1);$('dues').hidden=!du.length;$('dues').textContent=du.length?'7 天內要繳費：'+du.map(([d,c])=>`${c.b} ${c.n}（${d==today()?'今天':`${+d.slice(5,7)}/${+d.slice(8)}`}）`).join('、'):'';
+ $('cal').hidden=!cs.length;logs();expiry();save()}
 const redraw=()=>tabn=='my'?my():draw(1);
 function bank(){const n=S.cards.length;if(!n)$('addbox').open=true;$('addt').textContent=n?'再加一張卡':'加入我的卡';$('ccard').innerHTML=opt(D.cards.filter(c=>c.b==$('cbank').value).map(c=>[c.id,c.n+(S.cards.includes(c.id)?'（已加入）':'')]))}
 function all(){$('ah').textContent=`收錄 ${new Set(D.cards.map(c=>c.b)).size} 家銀行、${D.cards.length} 張信用卡`;
@@ -374,17 +414,20 @@ function report(){const p=nowPlace(),c=rep,t=`【刷哪張卡 回報】\n卡片�
  $('rh2').textContent=(u?'到 GitHub 回報需要帳號，內容會公開。沒有帳號就複製後傳給分享網址給你的人。':'複製後傳給分享網址給你的人。')+'請不要寫卡號或個人資料。'}
 $('rk').onchange=$('rn').oninput=report;
 document.addEventListener('click',e=>{if(e.target==$('sheet'))return $('sheet').close();const b=e.target.closest('button');if(!b)return;const s=b.dataset;
- if(b.id=='add')return $('dlg').showModal();if(b.id=='ok')return $('dlg').close();if(b.id=='sx')return $('sheet').close();if(b.id=='bx')return $('bdlg').close();if(b.id=='rx')return $('rdlg').close();if(!D)return;
+ if(b.id=='add')return $('dlg').showModal();if(b.id=='ok')return $('dlg').close();if(b.id=='sx')return $('sheet').close();if(b.id=='bx')return $('bdlg').close();if(b.id=='cx')return $('cdlg').close();if(b.id=='rx')return $('rdlg').close();if(!D)return;
  if(s.rep){rep=D.cards.find(c=>c.id==s.rep);$('rn').value='';$('rk').selectedIndex=0;$('rout').hidden=true;$('rinfo').textContent=`${rep.b} ${rep.n}・${nowPlace().n}`;report();$('rdlg').showModal();return}
+ if(b.id=='cal')return calOpen();
+ if(b.id=='cshare'){navigator.share({files:[calF],title:'信用卡提醒'}).catch(e=>{if(e.name!='AbortError')$('cmsg').textContent='這個瀏覽器不能分享檔案，請改用下載。'});return}
+ if(b.id=='mprev'||b.id=='mnext'){lm=addM(lm,b.id=='mprev'?-1:1);logs();return}
  if(b.id=='rcopy')return copy($('rout'),b);
  if(b.id=='favb'){const i=nowPlace().id;S.fav=S.fav.includes(i)?S.fav.filter(x=>x!=i):[i,...S.fav];save();sheet();$('favb').focus();return}
  if(b.id=='log1'){const x=deck[cur]?.x?.now,a=+S.amt||0;if(!x||!a)return;const u={};x.use.forEach((r,i)=>{if(r.cap)u[slot(r)]=(u[slot(r)]||0)+Math.round(x.gots[i]*100)/100});
-  const z=new Date(today()+'T00:00:00Z');z.setUTCDate(z.getUTCDate()-120);const old=z.toISOString().slice(0,10);S.log=[...S.log.filter(l=>l.d>=old),{c:deck[cur].c.id,p:nowPlace().id,d:date,a,g:Math.round(x.got*100)/100,u}];draw(1);const m=$('logm');if(m)m.textContent='已記下。記錯了可以到「消費記錄」刪除。';return}
+  const z=new Date(today()+'T00:00:00Z');z.setUTCDate(z.getUTCDate()-800);const old=z.toISOString().slice(0,10);S.log=[...S.log.filter(l=>l.d>=old),{c:deck[cur].c.id,p:nowPlace().id,d:date,a,g:Math.round(x.got*100)/100,u}];draw(1);const m=$('logm');if(m)m.textContent='已記下。記錯了可以到「消費記錄」刪除。';return}
  if(s.lx!==undefined){S.log.splice(+s.lx,1);my();return}
  if(b.id=='bk'){const n=S.cards.length;$('bout').hidden=!n;if(n){$('bcode').value=mkCode();$('bnow').textContent=`你有 ${n} 張卡。把這串存到備忘錄或 LINE Keep，換手機或換瀏覽器時貼回來就好。`}$('bin').value='';$('bmsg').textContent='';$('bdlg').showModal();return}
  if(b.id=='bcopy')return copy($('bcode'),b);
  if(b.id=='bload'){const r=rdCode($('bin').value);if(!r){$('bmsg').textContent='備份碼不完整，請整串重新複製再貼上。';return}
-  const has=r.c.filter(i=>D.cards.some(c=>c.id==i)),gone=r.c.length-has.length;S.cards=[...new Set([...S.cards,...has])];for(const i of r.y)if(D.questions[i])S.ans[i]=1;for(const i of r.n)if(D.questions[i])S.ans[i]=0;
+  const has=r.c.filter(i=>D.cards.some(c=>c.id==i)),gone=r.c.length-has.length;S.cards=[...new Set([...S.cards,...has])];for(const i of r.y)if(D.questions[i])S.ans[i]=1;for(const i of r.n)if(D.questions[i])S.ans[i]=0;for(const t of r.b){const[i,c,d]=t.split('~'),b=okBill({c,d});if(b&&has.includes(i))S.bill[i]=b}
   $('addbox').open=!S.cards.length;bank();view='';tab('my');$('bmsg').textContent=`已還原 ${has.length} 張卡。${gone?`有 ${gone} 張已經沒有收錄。`:''}`;$('bout').hidden=!S.cards.length;$('bcode').value=mkCode();$('bnow').textContent=`你現在有 ${S.cards.length} 張卡。`;return}
  if(b.id=='more'){more=true;draw(1)}
  else if(s.tab||s.tab2){more=false;tab(s.tab||s.tab2);scrollTo(0,0)}
@@ -399,12 +442,13 @@ document.addEventListener('click',e=>{if(e.target==$('sheet'))return $('sheet').
  else if(s.i!==undefined)goTo(+s.i,1);
  else if(s.id){goTo(deck.findIndex(r=>r.c.id==s.id));scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
  else if(b.id=='cadd'){const v=$('ccard').value;if(v&&!S.cards.includes(v)){S.cards.push(v);openC.clear();openC.add(v);view=''}bank();$('ccard').value=v;my();document.querySelector(`#mlist [data-c="${v}"]`)?.scrollIntoView({block:'nearest'})}
- else if(s.del){S.cards=S.cards.filter(x=>x!=s.del);openC.delete(s.del);bank();my()}
+ else if(s.del){S.cards=S.cards.filter(x=>x!=s.del);delete S.bill[s.del];openC.delete(s.del);bank();my()}
  else if(s.q){const v=+s.v;const bx=b.closest('[data-c]')?.dataset.c;S.ans[s.q]=S.ans[s.q]===v?undefined:v;redraw();(document.querySelector(`${tabn=='my'?`#mlist [data-c="${bx}"]`:'#panel'} [data-q="${s.q}"][data-v="${v}"]`)||document.querySelector('#panel [data-q],#panel .det>summary'))?.focus({preventScroll:true})}});
 // 記住哪些區塊是展開的，重畫後維持原狀
 document.addEventListener('toggle',e=>{const t=e.target;if(!t.isConnected||!t.matches)return;if(t.matches('.det'))detOpen=t.open;else if(t.matches('.todo1'))askOpen=t.open;else if(t.dataset.c)t.open?openC.add(t.dataset.c):openC.delete(t.dataset.c)},true);
 $('deck').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();const i=Math.max(0,Math.min(deck.length-1,cur+(e.key=='ArrowRight'?1:-1)));goTo(i,1);$('deck').children[i].focus({preventScroll:true})}});
-$('sq').oninput=sheet;$('noreg').onchange=()=>draw();$('fbank').onchange=e=>{fbank=e.target.value;more=false;draw()};$('cbank').onchange=bank;
+$('sq').oninput=sheet;$('noreg').onchange=()=>draw();$('fbank').onchange=e=>{fbank=e.target.value;more=false;draw()};$('cbank').onchange=bank;$('copts').onchange=calUp;
+$('mlist').addEventListener('change',e=>{const k=e.target.dataset.bill;if(!k)return;const i=e.target.closest('[data-c]').dataset.c,b=okBill({c:0,d:0,...S.bill[i],[k]:+e.target.value});if(b)S.bill[i]=b;else delete S.bill[i];my();document.querySelector(`#mlist [data-c="${i}"] [data-bill="${k}"]`)?.focus({preventScroll:true})});
 $('fpay').onchange=e=>{fpay=e.target.value;draw(1)};
 $('fdate').onchange=e=>{date=e.target.value||today();draw(1)};
 $('camt').oninput=e=>{S.amt=e.target.value;more=false;draw(mv()?1:2)};
