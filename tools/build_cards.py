@@ -65,6 +65,7 @@ for i,k,t,x,n in [
 ('hokii','qual','有台企銀 Hokii 台外幣數位帳戶並扣繳卡費？','Hokii 台外幣數位帳戶並扣繳卡費','Hokii 會員'),
 ('tbb6','spend','當期帳單會滿 6,000 元？','當期帳單滿 6,000 元','滿 6,000 元'),
 ('mazu','spend','當期一般消費會滿 3,000 元（不含指定通路），有電子帳單也登錄過？','當期一般消費滿 3,000 元（不含指定通路）＋電子帳單＋登錄一次','滿 3,000 元＋登錄'),
+('mazu27','spend','當期一般消費會滿 6,000 元，有電子帳單也登錄過？（2027 年）','當期一般消費滿 6,000 元＋電子帳單＋登錄一次','滿 6,000 元＋登錄'),
 ('spjcb','qual','有設電子或行動帳單，並用永豐帳戶自動扣繳？','電子或行動帳單＋永豐帳戶自動扣繳','兩項任務'),
 ('sport','qual','這個月運動有達標？（1 萬大卡或 Apple Watch 指定目標，並設永豐扣繳）','綁定 DACARD App 並達成當月運動目標','運動達標'),
 ('daway','qual','是 DAWAY GO 等級？（永豐自動扣繳、電子帳單、投資屬性問卷）','DAWAY GO 等級：永豐自動扣繳＋電子帳單＋完成投資屬性問卷','DAWAY GO'),
@@ -226,7 +227,7 @@ card('botgreen','臺灣銀行','綠行卡','刷卡金',[['臺灣銀行','https:/
  [R(.5,'*',pay=A,lab='國內一般消費',e='12-31'),R(1,'*',pay=A,q='bot2',lab='國內一般消費',e='12-31'),R(2.2,'sea',lab='海外一般消費',e='12-31'),R(1,'*',sl='b',pay='line jko apay',q='bot2 bot',lab='行動支付加碼',cap=300,e='12-31'),R(5,'thsr tra uber',sl='b',q='bot2 bot',lab='低碳出行加碼',cap=300,e='12-31')],'2027 年的回饋還沒查到公告')
 card('tbbgreen','臺灣企銀','永續生活卡','現金',[['臺灣企銀','https://www.tbb.com.tw/web/guest/-34'],['Beurlife','https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html']],'#cdf0df','基本回饋頁面沒寫 2027 年的期限，但 Hokii 加碼寫到 2027/12/31。只有部分帳戶的 Hokii 會員，加碼是 0.3% 或 0.6%。登錄後指定綠色交通最高 10%（每月上限 300 元），這裡不計入。',
  [R(.5,'*',pay=A,lab='國內一般消費',e='2027-12-31'),R(1.5,'sea',lab='海外一般消費',e='2027-12-31'),R(1,'* sea',sl='b',pay=A,q='hokii tbb6',lab='Hokii 會員加碼',cap=350,per='期',e='2027-12-31')])
-card('tbbmazu','臺灣企銀','朝天宮認同卡','現金',[['臺灣企銀卡片頁','https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/chaotiangong-creditcard'],['臺灣企銀','https://www.tbb.com.tw/web/guest/-288'],['Beurlife','https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html']],'#ffd6b8','台鐵限官網、官方 App 或臨櫃購票。松本清等藥妝、和運與格上租車也有加碼。',[R(.3,'*',pay=A,lab='國內消費',e='12-31'),R(1.5,'sea',lab='海外消費',e='12-31'),R(4.7,'rest wowprime ue fp tra watsons cosmed poya uber taxi',sl='b',q='mazu',lab='指定通路加碼',cap=500,per='期',e='12-31')],'2027 年的回饋還沒查到公告')
+card('tbbmazu','臺灣企銀','朝天宮認同卡','現金',[['臺灣企銀卡片頁','https://www.tbb.com.tw/zh-tw/personal/cards/products/overview/chaotiangong-creditcard'],['臺灣企銀','https://www.tbb.com.tw/web/guest/-288'],['Beurlife','https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html']],'#ffd6b8','台鐵限官網、官方 App 或臨櫃購票。和運、格上租車也有加碼。藥妝加碼只到 2026 年底。2027 年的加碼從 2 月帳單起算，用 LINE Pay、街口等第三方支付可能沒有加碼。',[R(.3,'*',pay=A,lab='國內消費'),R(1.5,'sea',lab='海外消費'),R(4.7,'rest wowprime ue fp tra watsons cosmed poya uber taxi',sl='b',q='mazu',lab='指定通路加碼',cap=500,per='期',e='12-31'),R(2.7,'rest wowprime ue fp tra uber taxi shopee momo pchome coupang',sl='b',q='mazu27',lab='指定通路加碼',cap=500,per='期',s='01-01',e='2027-12-31')])
 card('spjcbc','永豐','現金回饋 JCB 卡','現金',[['永豐卡片頁','https://bank.sinopac.com/sinopacbt/personal/credit-card/introduction/bankcard/cashcardJCB.html'],['寶可孟','https://pokem.tw/sinopac-cashback-jcb-intro/'],['永豐銀行','https://bank.sinopac.com/sinopacBT/webevents/2010_JCARD/index.html']],'#ffd9d0','日韓泰實體每季滿 2 萬並登錄，另有 5%（每季上限 1,000 元，活動 2027/1/1～6/30），這裡不計入。',
  [R(1,'*',pay=A,lab='國內一般消費',e=H1),R(2,'sea',lab='海外一般消費',e=H1),R(3,'hanshin hanshina sogo feds momo shopee pchome taobao coupang jp',sl='b',q='spjcb',lab='特選通路加碼',cap=300,per='期',e=H1),R(3,'*',sl='b',pay='pxpay',q='spjcb',lab='全支付加碼',ex=NC,cap=300,per='期',e=H1)])
 card('sportc','永豐','SPORT 卡','豐點',[['永豐銀行','https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html'],['Beurlife','https://www.beurlife.com/2020/09/sinobank-sport-credit-card.html'],['CreditCards','https://creditcards.com.tw/creditcard/sinopac-sport-credit-card/']],'#d0f0ff','要下載大咖 DACARD App 並有運動數據，否則完全沒有回饋。2027/1/1 起不再受理新申請，舊卡友權益到 6/30。指定運動健身、電競通路也有加碼。',
@@ -249,7 +250,7 @@ card('kgeslite','凱基','誠品聯名卡','現金點',[['凱基銀行','https:/
 card('allme','中國信託','ALL ME 卡','ALL ME 點',[['中國信託','https://www.ctbcbank.com/content/dam/minisite/long/creditcard/ALLME/promotions.html'],['Beurlife','https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html']],'#cfe9f7','Hami Pay 掃碼也有加碼。所有加碼合計每月上限 300 點，分期沒有回饋。掃碼適用店家請看官網。',[R(1,'* sea',pay=A,lab='一般消費',e='12-31'),R(1.2,'sea',sl='b',lab='海外實體加碼',e='12-31'),R(2,'pchome',sl='b',pay='card pi',lab='電商加碼',cap=300,e='12-31'),R(3,'711 fami hilife okm',sl='b',pay='pi',lab='Pi 拍錢包掃碼',cap=300,e='12-31'),R(2,'simple watsons cosmed poya elife tlw qsquare miramar honhui chungyo tra taxi',sl='b',pay='pi',lab='Pi 拍錢包掃碼加碼',cap=300,e='12-31')],'2027 年的回饋還沒查到公告')
 
 # 官網頁面看得到、期限寫到 2026 年底，沒有 2027 年內容的卡
-SEEN='uniopen allme fbj kgi kgeslite laidian eco bt21 lito panda botgreen fbmomo kanag kanab mylocard mygo hnwebc everyday sunnyjcb sunnyvisa rtjcb ijoyc tbbmazu ubmc ct101 emiao minion'.split()
+SEEN='uniopen allme fbj kgi kgeslite laidian eco bt21 lito panda botgreen fbmomo kanag kanab mylocard mygo hnwebc everyday sunnyjcb sunnyvisa rtjcb ijoyc ubmc ct101 emiao minion'.split()
 for c in C:
     if c['id'] in SEEN:c['af']='官網目前只公告到 2026/12/31'
     elif c.get('af')=='2027 年的回饋還沒查到公告':c['af']='官網到年底的期限' if 0 else '還沒在官網找到這張卡的期限與 2027 年回饋'
@@ -270,6 +271,6 @@ for c in C:
 for x in Q: assert any(x in r.get('q',[]) for c in C for r in c['rules']),x
 # Reviewed or strictly matched official renewals are an append-only overlay.
 from monitored_rules import apply_updates, load, write_cards, HERE
-C, updated = apply_updates(C, P, Q, load(HERE/'verified_updates.json','updates'), '2026-12-26')
+C, updated = apply_updates(C, P, Q, load(HERE/'verified_updates.json','updates'), '2026-12-30')
 write_cards(HERE.parent/'cards.json', CAT, Q, C, updated)
 print(len(C),len(P),len(Q))
