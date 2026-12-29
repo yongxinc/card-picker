@@ -268,6 +268,8 @@ for c in C:
         for a in r['at']+r.get('ex',[]): assert a in P or a in('*','sea'),(c['id'],a)
         for x in r.get('q',[]): assert x in Q,x
 for x in Q: assert any(x in r.get('q',[]) for c in C for r in c['rules']),x
-d=json.dumps
-open(__import__('pathlib').Path(__file__).resolve().parent.parent/'cards.json','w',encoding='utf-8').write('{"updated":"2026-12-26",\n"places":[\n'+',\n'.join(d(c,ensure_ascii=False) for c in CAT)+'],\n"questions":{\n'+',\n'.join(d(k)+':'+d(v,ensure_ascii=False) for k,v in Q.items())+'},\n"cards":[\n'+',\n'.join(d(c,ensure_ascii=False) for c in C)+'\n]}\n')
+# Reviewed or strictly matched official renewals are an append-only overlay.
+from monitored_rules import apply_updates, load, write_cards, HERE
+C, updated = apply_updates(C, P, Q, load(HERE/'verified_updates.json','updates'), '2026-12-26')
+write_cards(HERE.parent/'cards.json', CAT, Q, C, updated)
 print(len(C),len(P),len(Q))
