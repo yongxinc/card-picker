@@ -177,6 +177,27 @@ nav div{max-width:720px;grid-template-columns:repeat(6,minmax(0,1fr));padding:6p
 nav button{font-size:12px;padding:0 1px;border-radius:13px;min-height:59px;white-space:nowrap}
 @media(min-width:500px){nav button{font-size:14px}}
 @media(max-width:380px){.feature-head{align-items:flex-start}.feature-head .btn{padding:0 10px}.feature-filter{grid-template-columns:1fr}.feature-box{padding:12px}}
+/* 延續原本圓角、粗框及黃色重點色，策略明細適合手機閱讀。 */
+.strategy-box>summary{font-size:19px;cursor:pointer;min-height:36px;line-height:1.6}
+.strategy-box summary:focus-visible,.strategy-box button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.strategy-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px 12px;max-height:240px;overflow:auto;margin:8px 0}
+.strategy-choices label{align-items:flex-start;line-height:1.45;min-height:36px;font-size:14px;overflow-wrap:anywhere}
+.strategy-list{display:grid;gap:6px;margin:12px 0}
+.strategy-row{border:2px solid var(--line);border-radius:15px;padding:10px}
+.strategy-row .feature-filter{margin:3px 0 6px}.strategy-row .feature-filter label{font-size:13px}
+.strategy-row-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.strategy-row-head button{margin-top:0!important}
+.strategy-kpi{margin-top:12px}.strategy-kpi>div{min-width:0;overflow-wrap:anywhere}
+.strategy-kpi strong{font-size:clamp(17px,4.8vw,24px)}
+.strategy-results{display:grid;gap:8px;margin:12px 0}
+.strategy-detail{border:2px solid var(--line);border-radius:14px;padding:10px;overflow-wrap:anywhere}
+.strategy-detail summary{cursor:pointer;font-weight:700}
+.strategy-detail p{margin:6px 0}
+.strategy-line{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.strategy-line strong{white-space:nowrap}.strategy-line span{overflow-wrap:anywhere}.strategy-line span{min-width:0}.strategy-line strong{flex:none}
+.strategy-positive{color:light-dark(#176649,#92e7b5);font-weight:700}
+.strategy-negative{color:var(--pop);font-weight:700}
+.strategy-box .main{width:100%}
 </style>
 <main class="w two" id="work"><section id="panel" aria-live="polite"></section>
 <section id="side">
@@ -189,7 +210,21 @@ nav button{font-size:12px;padding:0 1px;border-radius:13px;min-height:59px;white
 <details id="addbox"><summary id="addt">加入我的卡</summary><div class="addrow"><select class="sel" id="cbank" aria-label="銀行"></select><select class="sel" id="ccard" aria-label="信用卡"></select><button class="main" id="cadd" type="button">加入這張</button></div></details>
 <details id="exp" hidden><summary id="expt"></summary><ul id="expl"></ul></details>
 <div class="feature-box"><h3>帳單與上限追蹤</h3><p class="old">依自行設定的結帳日估算消費週期；實際應繳金額及日期以銀行帳單為準。繳費狀態由你手動標記。</p><div class="feature-list" id="walletBills"></div><button class="ghost" id="cal" type="button">把提醒加到行事曆</button></div></section>
-<section class="w" id="all" hidden><h2 id="ah"></h2><div class="feature-filter"><label>搜尋卡片<input type="search" class="field" id="cardSearch" placeholder="銀行或卡名"></label><label>銀行<select class="sel" id="allBank"></select></label></div><details class="feature-box" id="compareBox">
+<section class="w" id="all" hidden><h2 id="ah"></h2><div class="feature-filter"><label>搜尋卡片<input type="search" class="field" id="cardSearch" placeholder="銀行或卡名"></label><label>銀行<select class="sel" id="allBank"></select></label></div><details class="feature-box strategy-box" id="strategyBox" open>
+ <summary><b>我的最佳刷卡組合</b></summary>
+ <p class="old">把整月預計消費一起算：保留每筆交易、累計共享回饋上限，再分配到最適合的卡與支付方式。試算不會新增消費記錄。優先分配最多可確認回饋的筆數，再最大化已知回饋。</p>
+ <div class="feature-filter"><label>候選卡片<select class="sel" id="strategyScope"><option value="mine">僅我的卡</option><option value="all">我的卡＋其他已收錄卡</option></select></label><label>最多使用幾張卡<select class="sel" id="strategyLimit"><option value="1">1 張</option><option value="2">2 張</option><option value="3" selected>3 張</option><option value="4">4 張</option><option value="5">5 張</option></select></label></div>
+ <details><summary>選擇候選卡片（<span id="strategyCount">0</span> 張）</summary><div class="strategy-choices" id="strategyCards"></div></details>
+ <div class="feature-filter"><label>回饋上限起算<select class="sel" id="strategyStart"><option value="fresh">全新預算：從零估算</option><option value="existing">額外消費：扣除已記錄用量</option></select></label><label>試算月份（匯入／新增預設）<input class="field" type="month" id="strategyMonth"></label></div>
+ <div class="feature-filter"><label>複製既有消費月份<select class="sel" id="strategySource"></select></label><button class="ghost" type="button" id="strategyImport">複製當月記錄</button></div>
+ <div class="strategy-list" id="strategyRows"></div>
+ <div class="feature-actions"><button class="ghost" type="button" id="strategyAdd">＋ 新增消費</button><button class="txt" type="button" id="strategyClear">清空清單</button></div>
+ <p class="old">每列是一筆不可拆單的消費，不要把有單筆門檻的多筆交易合成一筆。最多 120 筆；未持有的卡只使用不需附加條件的已建檔規則。月刷／帳期滿額類加碼暫不納入（即使曾確認），避免改分卡後門檻失效；同一天的 CUBE／Richart 只採一種已確認方案。</p>
+ <button class="main" type="button" id="strategyRun">計算刷卡組合</button>
+ <p class="old" id="strategyStatus" role="status" aria-live="polite"></p><div id="strategyResult" aria-live="polite"></div>
+</details>
+
+<details class="feature-box" id="compareBox">
  <summary><b>兩卡回饋比較</b></summary>
  <p class="old">同一筆消費、同一天、同一付款方式比較。已持有的卡使用你目前的條件與記錄；未持有的卡只列已知無條件回饋與理論最高，方便看差距。</p>
  <div class="feature-filter"><label>第一張卡<select class="sel" id="compareA"></select></label><label>第二張卡<select class="sel" id="compareB"></select></label></div>
@@ -200,7 +235,17 @@ nav button{font-size:12px;padding:0 1px;border-radius:13px;min-height:59px;white
 <p class="old">沒有列到的卡，不代表沒有優惠。</p><div class="cards" id="alist"></div></section>
 <section class="w feature-page" id="records" hidden>
  <div class="feature-head"><div><h2>消費記錄</h2><p class="old">把每一筆刷卡記下來，回饋上限就能一起追蹤。</p></div><button type="button" class="btn" id="txnNew">＋ 記一筆</button></div>
- <div class="feature-box">
+ <details class="feature-box strategy-box" id="lossBox">
+ <summary><b>回饋損失分析</b></summary>
+ <p class="old">依選定月份的原始付款方式，重算原刷卡片與可替代卡片。觀察哪些交易值得換卡，不把未確認的回饋算成損失。</p>
+ <div class="feature-filter"><label>消費月份<select class="sel" id="lossMonth"></select></label><label>候選範圍<select class="sel" id="lossScope"><option value="wallet">我的卡＋當月原刷卡</option><option value="used">僅當月原刷卡</option></select></label></div>
+ <details><summary>確認當時持有的卡（<span id="lossCount">0</span> 張）</summary><p class="old">取消當時沒有持有的卡片。未勾選的原刷卡交易將不參與比較。</p><div class="strategy-choices" id="lossCards"></div></details>
+ <p class="old">歷史資格、方案與上限均按現有資料估算，不代表銀行實際少給的金額。因未保留每日切換方案，歷史分析不套用 CUBE／Richart 的切換加碼。</p>
+ <button class="main" type="button" id="lossRun">分析這個月</button>
+ <p class="old" id="lossStatus" role="status" aria-live="polite"></p><div id="lossResult" aria-live="polite"></div>
+</details>
+
+<div class="feature-box">
   <div class="mon"><button type="button" id="mprev" aria-label="上個月">‹</button><b id="mname" aria-live="polite"></b><button type="button" id="mnext" aria-label="下個月">›</button></div>
   <div id="mstat"></div>
   <div class="feature-filter"><label>信用卡<select class="sel" id="logCard"></select></label><label>搜尋店家<input class="field" type="search" id="logSearch" placeholder="店家／備註"></label></div>
@@ -453,7 +498,7 @@ const redraw=()=>tabn=='my'?my():tabn=='tasks'?taskPage():draw(1);
 function bank(){const n=S.cards.length;if(!n)$('addbox').open=true;$('addt').textContent=n?'再加一張卡':'加入我的卡';$('ccard').innerHTML=opt(D.cards.filter(c=>c.b==$('cbank').value).map(c=>[c.id,c.n+(S.cards.includes(c.id)?'（已加入）':'')]))}
 function all(){const sel=$('allBank'),bank=sel.value,q=$('cardSearch').value.trim().toLowerCase();sel.innerHTML=opt([['','所有銀行'],...[...new Set(D.cards.map(c=>c.b))].map(b=>[b,b])],bank);$('ah').textContent=`收錄 ${new Set(D.cards.map(c=>c.b)).size} 家銀行、${D.cards.length} 張信用卡`;
  $('alist').innerHTML=[...D.cards].filter(c=>(!bank||c.b===bank)&&(!q||(c.b+' '+c.n).toLowerCase().includes(q))).sort((a,b)=>a.b.localeCompare(b.b,'zh-Hant')).map(c=>`<article><div class="flat" style="${esc(skin(c))}">${face(c,'','',3)}</div><p class="nt">回饋 ${esc(c.unit)}。${esc(c.note)}${c.af?`<br><b class="warn">${esc(c.af)}</b>`:''}<br>${okt(c)}依據：${srcs(c)}</p></article>`).join('')}
-function tab(t){tabn=t;$('stage').hidden=$('work').hidden=t!='find';for(const p of ['my','all','records','tasks','settings'])$(p).hidden=t!==p;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==t));if(t=='all'){all();compareRender()}else if(t=='my')my();else if(t=='records')recordPage();else if(t=='tasks'){taskPage();changePage()}else if(t=='settings')settingsPage();else draw()}
+function tab(t){tabn=t;$('stage').hidden=$('work').hidden=t!='find';for(const p of ['my','all','records','tasks','settings'])$(p).hidden=t!==p;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==t));if(t=='all'){all();compareRender();strategyRefresh();strategyInvalidate('strategy')}else if(t=='my')my();else if(t=='records')recordPage();else if(t=='tasks'){taskPage();changePage()}else if(t=='settings')settingsPage();else draw()}
 // 店家的其他叫法，只用在搜尋
 const ALIAS={711:'711 小七 seven eleven 統一超商',fami:'familymart 全家便利商店',hilife:'hilife 萊爾富',okm:'ok超商 ok便利商店',px:'pxmart 全聯福利中心',rt:'大潤發 rtmart',wan:'家樂福 carrefour',costco:'好市多',costcoweb:'好市多線上購物',costcogas:'好市多加油站',amart:'遠百愛買',simple:'simplemart',watsons:'watsons',cosmed:'cosmed',poya:'poya',mcd:'麥當當 mcdonalds 金拱門',sbux:'starbucks 星爸爸',louisa:'louisa 路易莎咖啡',sushiro:'sushiro',wowprime:'王品牛排 西堤 陶板屋 石二鍋 夏慕尼 品田牧場 藝奇 青花驕 享鴨 和牛涮 尬鍋 肉次方 原燒',rest:'吃飯 小吃 餐飲 美食',bigcity:'巨城 bigcity',skm:'新光三越百貨 三越',sogo:'太平洋崇光 忠孝 復興',feds:'遠百',ue:'ubereats 優食',fp:'熊貓 貓熊 空腹熊貓',shopee:'shopee',momo:'富邦momo',books:'books',coupang:'coupang 火箭速配',taobao:'taobao',cpc:'中油 cpc 加油',fpcc:'台塑石油 加油',npc:'加油',thsr:'高速鐵路 thsr',tra:'火車 臺灣鐵路 區間車 自強號',uber:'優步',taxi:'計程車 小黃 55688',vieshow:'vieshow 電影',ambass:'電影',skcinema:'電影',showcinema:'電影',cashbox:'唱歌 cashbox',holiday:'唱歌',netflix:'網飛',chatgpt:'openai',uniqlo:'優衣庫 gu',ikea:'宜家家居',hola:'和樂家居',tlw:'特力 bq',elife:'elifemall',tk3c:'tkec 燦坤3c',apple:'蘋果 iphone',jp:'東京 大阪 京都 沖繩 福岡 北海道 名古屋',kr:'首爾 釜山 濟州',oth:'國外 海外 出國 美國 歐洲 泰國 香港 新加坡',gen:'其他 一般'};
 const nz=t=>t.toLowerCase().replace(/臺/g,'台').replace(/[\s\-・·‧•.．／/&']/g,'');
@@ -621,7 +666,7 @@ function commitTxn(){
  if(old)S.log=S.log.map(z=>z.id===old.id?x:z);else S.log.push(x);
  save();lm=v.d.slice(0,7);$('txdlg').close();tab('records');scrollTo(0,0);
 }
-function recordPage(){const sel=$('logCard'),v=sel.value;sel.innerHTML=opt([['','所有信用卡'],...[...new Set([...S.cards,...S.log.map(x=>x.c)])].map(id=>[id,ownName(id)])],v);logs()}
+function recordPage(){const sel=$('logCard'),v=sel.value;sel.innerHTML=opt([['','所有信用卡'],...[...new Set([...S.cards,...S.log.map(x=>x.c)])].map(id=>[id,ownName(id)])],v);logs();lossRefresh();strategyInvalidate('loss')}
 function logs2(){
  const now=today().slice(0,7),ms=S.log.map(x=>x.d.slice(0,7)).sort(),lo=ms[0]&&ms[0]<now?ms[0]:now,hi=ms.at(-1)>now?ms.at(-1):now;if(!lm)lm=now;
  $('mname').textContent=lm.slice(0,4)+' 年 '+(+lm.slice(5))+' 月';$('mprev').disabled=lm<=lo;$('mnext').disabled=lm>=hi;
@@ -690,10 +735,237 @@ function compareRender(){
  $('compareResult').innerHTML='<div class="feature-kpis">'+rows.map(({c,own,low,hi})=>'<div><small>'+esc(c.b+' '+c.n)+'</small><p>'+(own?'依已答條件':'無附加條件')+'</p><strong class="num">'+(low?'NT$ '+f1(low.got):'未確認')+'</strong><p>條件全達成：'+(hi?'NT$ '+f1(hi.got):'未確認')+'</p><small>'+(low?'付款：'+esc(PAY[low.pay])+(low.hit?'・上限已扣抵':''):'沒有可確認的當日規則')+'</small>'+(hi?'<small>最高回饋需：'+esc([...new Set(hi.use.flatMap(r=>r.q||[]))].map(id=>D.questions[id]?.s||id).join('、')||'無附加條件')+'</small>':'')+'<p class="nt">'+srcs(c)+'</p></div>').join('')+'</div>'+(both?'<p><b>已知回饋差額 NT$ '+f1(gap)+'</b> '+(gap?esc(rows[rows[0].low.got>rows[1].low.got?0:1].c.n)+' 較高':'兩卡相同')+'</p>':'<p class="old">至少一張卡無可確認的適用回饋，不能判定差額。</p>')+'<p class="old">最高回饋為各條件皆成立的試算，不保證能同時達成；未扣年費、手續費或點數兌換差異。</p>';
 }
 
+// Phase 2：純試算，不修改 S.log、S.ans 或 S.bill。舊單筆引擎保持原樣。
+const STRATEGY_MAX=120,STRATEGY_WIDTH=64;
+const cents=n=>Math.round((n+Number.EPSILON)*100);
+const moneyText=n=>'NT$ '+(n/100).toLocaleString('en-US',{maximumFractionDigits:2});
+const ymOk=m=>typeof m==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(m);
+const planIds={cube:['cube_lx','cube_dg','cube_tr','cube_js','cube_fp','cube_qz','cbfix'],richart:['rich_day','rich_big','rich_eat','rich_net','rich_trv','rich_pay']};
+function strategyQualified(c,q,d,mode,owned){
+ if(!owned||D.questions[q]?.k==='spend')return false;
+ if(answer(q,d)!==1)return false;
+ // 歷史與未來的每期登錄不能從一次回答推定；僅當月或明確確認月份。
+ if(D.questions[q]?.k==='reg'&&d.slice(0,7)!==today().slice(0,7)&&S.taskMonth[q]!==d.slice(0,7))return false;
+ // 每日切換的歷史狀態未快照。任意選亦缺逐通路確認。
+ if(q==='unipick'||(mode==='history'&&(planIds[c.id]||[]).includes(q)))return false;
+ return true;
+}
+function strategyVariants(c,d,mode,owned,fixedDay){
+ const ids=planIds[c.id];if(!ids||mode==='history'||fixedDay)return [''];
+ const a=ids.filter(q=>strategyQualified(c,q,d,mode,owned)&&c.rules.some(r=>active(r,d)&&(r.q||[]).includes(q)));
+ if(c.id==='cube'&&a.includes('cbfix'))return ['cbfix'];
+ return a.length?a:[''];
+}
+function strategyRuleOK(c,r,row,variant,mode,owned){
+ const ids=planIds[c.id]||[];
+ if((r.q||[]).some(q=>ids.includes(q)&&q!==variant))return false;
+ // Unicard 方案不能疊加；未確認自選名單不使用任意選。
+ if(c.id==='unicard'){
+  const up=strategyQualified(c,'uniup',row.d,mode,owned)&&answer('unipick',row.d)!==1;
+  if(r.lab?.includes('UP 選')&&!up)return false;
+  if(r.lab?.includes('任意選'))return false;
+  if(r.lab?.includes('簡單選')&&up)return false;
+  // 使用者已選任意選但缺個別自選商家，不能當作仍享有簡單選。
+  if(r.lab?.includes('簡單選')&&owned&&answer('unipick',row.d)===1)return false;
+ }
+ return (r.q||[]).every(q=>strategyQualified(c,q,row.d,mode,owned));
+}
+// 先把每筆交易的適用規則編譯成選項。cap bucket 為卡別 + 共用組 + 週期 + 區間。
+function buildStrategy(rows,ids,seed=[],mode='plan',ownedIds=S.cards){
+ const owned=new Set(ownedIds),cards=D.cards.filter(c=>ids.includes(c.id)),fixed=new Set(seed.map(x=>x.c+'|'+x.d));
+ const buckets=[],byKey=new Map(),byGroup=new Map();
+ const getBucket=(c,r,d)=>{const group=c.id+'|'+slot(r),per=r.per||'月',period=span(d,per,S.bill[c.id]?.c),key=group+'|'+per+'|'+period;
+  if(!byKey.has(key)){const i=buckets.length;byKey.set(key,i);buckets.push({c:c.id,slot:slot(r),per,period,cl:S.bill[c.id]?.c});if(!byGroup.has(group))byGroup.set(group,[]);byGroup.get(group).push(i)}return byKey.get(key)};
+ const tx=rows.map((r,i)=>({...r,index:i})).sort((a,b)=>a.d.localeCompare(b.d)||a.index-b.index).map(row=>{
+  const p=place(row.p),actions=[];
+  if(p&&goodDate(row.d)&&money(row.a)&&row.a>0){
+   const ps=row.pay==='any'?pays(p):pays(p).includes(row.pay)?[row.pay]:[];
+   for(const c of cards){if(p.only&&!p.only.includes(c.id))continue;
+    const variants=strategyVariants(c,row.d,mode,owned.has(c.id),fixed.has(c.id+'|'+row.d));
+    for(const pay of ps)for(const variant of variants){const groups=new Map();
+     for(const r of c.rules){if(!fits(r,p,row.d,pay)||(r.min&&row.a<r.min)||!strategyRuleOK(c,r,row,variant,mode,owned.has(c.id)))continue;
+      // 原資料中的台新 Pay 超商註記已明示單筆最高 3,000 元；不猜其他自由文字條款。
+      const amount=c.id==='richart'&&['711','fami'].includes(row.p)&&r.n?.includes('3,000 元')?Math.min(row.a,3000):row.a,raw=Math.max(0,cents(amount*r.r/100));
+      const cap=r.cap?cents(r.cap):null,g=groups.get(r.sl)||[];
+      g.push({r,raw,cap,b:cap===null?-1:getBucket(c,r,row.d),group:c.id+'|'+slot(r)});groups.set(r.sl,g)
+     }
+     if(groups.size){const gs=[...groups.values()],upper=gs.reduce((n,g)=>n+Math.max(...g.map(x=>x.cap===null?x.raw:Math.min(x.raw,x.cap))),0);
+      actions.push({c:c.id,pay,variant,lock:!!planIds[c.id]&&mode!=='history',groups:gs,upper})
+     }
+    }
+   }
+  }
+  actions.sort((a,b)=>b.upper-a.upper||a.c.localeCompare(b.c)||a.pay.localeCompare(b.pay)||a.variant.localeCompare(b.variant));
+  return {...row,actions,upper:Math.max(0,...actions.map(a=>a.upper))}
+ });
+ // 一次記入 slot 的用量，同時反映到相同 slot 的所有重疊週/月/季/帳期區間。
+ for(const row of tx)for(const a of row.actions)for(const g of a.groups)for(const x of g)if(x.cap!==null)x.touch=(byGroup.get(x.group)||[]).filter(i=>{const b=buckets[i];return span(row.d,b.per,b.cl)===b.period});
+ const seedByCard=new Map();for(const x of seed){if(!seedByCard.has(x.c))seedByCard.set(x.c,[]);seedByCard.get(x.c).push(x)}
+ const base=buckets.map(b=>(seedByCard.get(b.c)||[]).reduce((sum,x)=>sum+(goodDate(x.d)&&span(x.d,b.per,b.cl)===b.period?cents(Number(x.u?.[b.slot])||0):0),0));
+ return {rows:tx,cards:cards.map(c=>c.id),buckets,base};
+}
+const initialStrategy=()=>({total:0,covered:0,used:[],caps:{},day:'',locks:{},path:null});
+function strategyStep(model,state,row,action){
+ const sameDay=state.day===row.d,locks=sameDay?state.locks:{};
+ if(!action)return {...state,day:row.d,locks,path:{prev:state.path,row,action:null,gain:null,items:[]}};
+ if(action.lock&&Object.hasOwn(locks,action.c)&&locks[action.c]!==action.variant)return null;
+ const nextCaps={...state.caps},items=[];let gain=0;
+ const totalUsed=i=>model.base[i]+(nextCaps[i]||0);
+ for(const g of action.groups){
+  let bestRule=null;for(const x of g){const left=x.cap===null?null:Math.max(0,x.cap-totalUsed(x.b)),got=x.cap===null?x.raw:Math.min(x.raw,left);
+   if(!bestRule||got>bestRule.got||(got===bestRule.got&&(x.r.q||[]).length<(bestRule.x.r.q||[]).length))bestRule={x,got,left}
+  }
+  if(!bestRule)continue;
+  const {x,got,left}=bestRule;gain+=got;
+  if(x.cap!==null&&got)for(const i of x.touch)nextCaps[i]=(nextCaps[i]||0)+got;
+  items.push({lab:x.r.lab||'回饋',rate:x.r.r,got,cap:x.cap,left,hit:x.cap!==null&&got<x.raw,qs:x.r.q||[],note:x.r.n||''})
+ }
+ return {total:state.total+gain,covered:state.covered+1,used:state.used.includes(action.c)?state.used:[...state.used,action.c].sort(),caps:nextCaps,day:row.d,locks:action.lock?{...locks,[action.c]:action.variant}:locks,path:{prev:state.path,row,action,gain,items}}
+}
+const strategyOrder=(a,b)=>b.covered-a.covered||b.total-a.total||a.used.length-b.used.length;
+const strategySignature=s=>JSON.stringify([s.used,Object.entries(s.caps).sort((a,b)=>+a[0]-+b[0]),Object.entries(s.locks).sort((a,b)=>a[0].localeCompare(b[0]))]);
+function strategyPath(s){const a=[];for(let p=s.path;p;p=p.prev)a.push(p);return a.reverse()}
+function searchStrategy(model,limit,width=STRATEGY_WIDTH,only=''){
+ let beam=[initialStrategy()],pruned=false;const suffix=Array(model.rows.length+1).fill(0);
+ for(let i=model.rows.length-1;i>=0;i--)suffix[i]=suffix[i+1]+(only?Math.max(0,...model.rows[i].actions.filter(a=>a.c===only).map(a=>a.upper)):model.rows[i].upper);
+ let prunedBound=0;
+ for(let i=0;i<model.rows.length;i++){
+  const row=model.rows[i],acts=only?row.actions.filter(a=>a.c===only):row.actions,seen=new Map(),add=s=>{if(!s)return;const k=strategySignature(s),old=seen.get(k);if(!old||strategyOrder(s,old)<0)seen.set(k,s)};
+  for(const state of beam){for(const a of acts)if(state.used.includes(a.c)||state.used.length<limit)add(strategyStep(model,state,row,a));add(strategyStep(model,state,row,null))}
+  const states=[...seen.values()].sort(strategyOrder);if(states.length>width){pruned=true;
+   // 對可能達成全覆蓋的被裁剪狀態，上界不扣 cap，故不會低估最高可得回饋。
+   for(const s of states.slice(width))if(s.covered+model.rows.length-i-1===model.rows.length)prunedBound=Math.max(prunedBound,s.total+suffix[i+1]);
+  }beam=states.slice(0,width)
+ }
+ const best=beam[0]||initialStrategy();return {...best,pruned,upper:best.covered===model.rows.length?Math.max(best.total,prunedBound):null};
+}
+function strategySingle(model){
+ let best=null,pruned=false,upper=0;for(const c of model.cards){const a=searchStrategy(model,1,12,c);if(!best||strategyOrder(a,best)<0)best=a;pruned ||= a.pruned;if(a.upper!==null)upper=Math.max(upper,a.upper);else if(a.pruned&&model.rows.every(r=>r.actions.some(v=>v.c===c)))upper=Math.max(upper,model.rows.reduce((n,r)=>n+Math.max(0,...r.actions.filter(v=>v.c===c).map(v=>v.upper)),0))}
+ best||=initialStrategy();return {...best,pruned,upper:best.covered===model.rows.length?Math.max(best.total,upper):null}
+}
+function strategyIncumbent(model,prior,search){
+ if(strategyOrder(prior,search)>=0)return search;
+ // 當搜尋被裁剪，保留已找到的較佳可行解；不把它冒稱為全域最佳。
+ const upper=prior.covered===model.rows.length?Math.max(prior.total,search.upper??model.rows.reduce((n,r)=>n+r.upper,0)):null;
+ return {...prior,pruned:true,upper}
+}
+function planStrategy(rows,ids,limit,seed=[]){
+ const model=buildStrategy(rows,ids,seed),single=strategySingle(model),frontier=[{limit:1,result:single}];let best=single;
+ for(let k=2;k<=Math.min(limit,model.cards.length);k++){
+  best=strategyIncumbent(model,best,searchStrategy(model,k));frontier.push({limit:k,result:best})
+ }
+ return {model,single,best,frontier}
+}
+function replayOriginal(model){
+ let state=initialStrategy();for(const row of model.rows){let best=null;
+  for(const a of row.actions.filter(a=>a.c===row.c&&a.pay===row.pay)){const n=strategyStep(model,state,row,a);if(n&&(!best||strategyOrder(n,best)<0))best=n}
+  if(!best)return null;state=best;
+ }return {...state,pruned:false,upper:state.total}
+}
+// 歷史檢討：只比較原付款方式與同一模型能重算的交易；未比較的記錄固定保留 cap 用量。
+function historicalStrategy(month,ids){
+ const monthLogs=S.log.filter(x=>x.d.startsWith(month)),owned=[...new Set(ids)],skip=new Map(),eligible=[];
+ for(const x of monthLogs){if(!ids.includes(x.c))skip.set(x.id,'原卡不在候選範圍');else if(!x.pay)skip.set(x.id,'未填付款方式');else if(!place(x.p)||!pays(place(x.p)).includes(x.pay))skip.set(x.id,'通路或支付方式未確認');else eligible.push(x)}
+ if(eligible.length>STRATEGY_MAX)throw Error('可分析的消費超過 '+STRATEGY_MAX+' 筆，請縮小候選卡範圍。');
+ const first=buildStrategy(eligible,ids,[],'history',owned);
+ for(const r of first.rows)if(!r.actions.some(a=>a.c===r.c&&a.pay===r.pay))skip.set(r.id,'原卡當日無可重算的已收錄規則');
+ const rows=eligible.filter(x=>!skip.has(x.id)),included=new Set(rows.map(x=>x.id)),seed=S.log.filter(x=>!included.has(x.id));
+ const model=buildStrategy(rows,ids,seed,'history',owned),baseline=replayOriginal(model);
+ if(!baseline)throw Error('原刷卡路徑無法完整重算，未顯示差額。');
+ const search=searchStrategy(model,Math.max(1,ids.length)),best=strategyIncumbent(model,baseline,search);
+ return {model,baseline,best,skipped:monthLogs.filter(x=>skip.has(x.id)).map(x=>({row:x,why:skip.get(x.id)})),rows}
+}
+
+let strategyRows=[],strategyIds=new Set(),lossIds=new Set(),strategyScopeCache='',lossScopeCache='';
+const monthList=()=>[...new Set(S.log.map(x=>x.d.slice(0,7)))].sort().reverse();
+const monthOptions=(v)=>opt(monthList().map(m=>[m,m+'（'+S.log.filter(x=>x.d.startsWith(m)).length+' 筆）']),v);
+function strategyCandidates(prefix,force=false){
+ const isLoss=prefix==='loss',scope=$(prefix+'Scope').value|| (isLoss?'wallet':'mine'),month=isLoss?$('lossMonth').value:'';
+ const used=isLoss?S.log.filter(x=>x.d.startsWith(month)).map(x=>x.c):[],possible=D.cards.filter(c=>isLoss?(used.includes(c.id)||(scope==='wallet'&&S.cards.includes(c.id))):(scope==='all'||S.cards.includes(c.id))).map(c=>c.id);
+ const old=isLoss?lossIds:strategyIds,cache=isLoss?lossScopeCache:strategyScopeCache,key=scope+'|'+month+'|'+possible.join(',');
+ const selected=force||cache!==key?new Set(possible):new Set([...old].filter(i=>possible.includes(i)));
+ if(isLoss){lossIds=selected;lossScopeCache=key}else{strategyIds=selected;strategyScopeCache=key}
+ $(prefix+'Count').textContent=selected.size;$(prefix+'Cards').innerHTML=possible.length?possible.map(id=>'<label class="chk"><input type="checkbox" data-strategy-candidate="'+prefix+'" value="'+esc(id)+'" '+(selected.has(id)?'checked':'')+'><span>'+esc(ownName(id))+(S.cards.includes(id)?'':' <small>（目前未持有）</small>')+'</span></label>').join(''):'<p class="old">沒有候選卡片；可先到我的卡加入卡片。</p>';
+}
+function strategyInvalidate(prefix){$(prefix+'Result').innerHTML='';$(prefix+'Status').textContent='設定已變更，請重新試算。'}
+function strategyRefresh(){
+ if(!$('strategyMonth').value)$('strategyMonth').value=today().slice(0,7);
+ const old=$('strategySource').value,ms=monthList();$('strategySource').innerHTML=ms.length?monthOptions(ms.includes(old)?old:ms[0]):opt([['','尚無消費記錄']],'');$('strategyImport').disabled=!ms.length;
+ strategyCandidates('strategy');if(!strategyRows.length)strategyRows=[newStrategyRow()];renderStrategyRows()
+}
+function lossRefresh(){
+ const old=$('lossMonth').value,ms=monthList();$('lossMonth').innerHTML=ms.length?monthOptions(ms.includes(old)?old:ms[0]):opt([['','尚無消費記錄']],'');$('lossRun').disabled=!ms.length;lossCandidatesRefresh(false)
+}
+function lossCandidatesRefresh(force){strategyCandidates('loss',force)}
+function newStrategyRow(){const m=$('strategyMonth').value,p=nowPlace();return {id:uid(),d:ymOk(m)?dayIn(m,1):today(),p:p.id,pay:pays(p).includes(S.prefs.pay)?S.prefs.pay:'card',a:''}}
+function strategyRowPay(row){
+ const p=place(row.p),options=p?pays(p):[];return opt([['any','不限（可選支付方式）'],['unknown','未確認'],...options.map(y=>[y,PAY[y]])],row.pay)
+}
+function renderStrategyRows(){
+ $('strategyRows').innerHTML=strategyRows.map((r,i)=>'<article class="strategy-row" data-strategy-row="'+esc(r.id)+'"><div class="strategy-row-head"><b>消費 '+(i+1)+'</b><button type="button" class="txt" data-strategy-remove="'+esc(r.id)+'">移除</button></div><div class="feature-filter"><label>日期<input class="field" type="date" data-strategy-field="d" value="'+esc(r.d)+'"></label><label>消費金額<input class="field" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" data-strategy-field="a" value="'+esc(r.a)+'"></label></div><div class="feature-filter"><label>通路<select class="sel" data-strategy-field="p">'+D.places.map(c=>'<optgroup label="'+esc(c.n)+'">'+opt(c.p.map(p=>[p.id,p.n]),r.p)+'</optgroup>').join('')+(!place(r.p)?opt([[r.p,placeName(r.p)]],r.p):'')+'</select></label><label>付款方式<select class="sel" data-strategy-field="pay">'+strategyRowPay(r)+'</select></label></div></article>').join('');
+ $('strategyAdd').disabled=strategyRows.length>=STRATEGY_MAX;
+}
+function strategyImportRows(){
+ const source=$('strategySource').value,target=$('strategyMonth').value;if(!ymOk(source)||!ymOk(target)){ $('strategyStatus').textContent='請選擇來源與試算月份。';return}
+ const rows=S.log.filter(x=>x.d.startsWith(source));if(rows.length>STRATEGY_MAX){$('strategyStatus').textContent='該月超過 120 筆，請先手動建立欲試算的消費清單，不會截斷紀錄。';return}
+ if(strategyRows.some(x=>Number(x.a)>0)&&!confirm('確定以所選月份的消費取代目前試算清單？原始記帳不受影響。'))return;
+ strategyRows=rows.map(x=>({id:uid(),p:x.p,d:dayIn(target,+x.d.slice(-2)),a:x.a,pay:x.pay||'unknown'}));renderStrategyRows();strategyInvalidate('strategy');$('strategyStatus').textContent='已複製 '+rows.length+' 筆消費，日期轉為 '+target+'（超過月底的日期移至月底）。未填付款方式的列需先確認。';
+}
+function validStrategyRows(rows){
+ if(!rows.length||rows.length>STRATEGY_MAX)throw Error('請輸入 1 至 '+STRATEGY_MAX+' 筆消費。');
+ return rows.map((r,i)=>{const a=Number(r.a),p=place(r.p);if(!goodDate(r.d)||!money(a)||a<=0||!p||!(r.pay==='any'||pays(p).includes(r.pay)))throw Error('第 '+(i+1)+' 筆日期、通路、付款方式或金額未確認，請先修正。');return {...r,a}});
+}
+function strategyKpis(items){return '<div class="feature-kpis strategy-kpi">'+items.map(([label,value])=>'<div><small>'+esc(label)+'</small><strong class="num">'+esc(value)+'</strong></div>').join('')+'</div>'}
+function strategyQuality(s,n){if(!s.pruned)return '已完成當前模型的完整狀態搜尋。';if(s.covered===n&&s.upper!==null&&s.upper<=s.total)return '搜尋已達模型回饋上界。';return '採有限寬度搜尋，為找到的可行組合，不保證全域最佳。'+(s.covered===n&&s.upper!==null?' 模型上界 '+moneyText(s.upper)+'。':'')}
+function strategyCardRows(s){
+ const sums=new Map();for(const p of strategyPath(s))if(p.action){const id=p.action.c,g=sums.get(id)||{a:0,g:0,n:0};g.a+=cents(p.row.a);g.g+=p.gain;g.n++;sums.set(id,g)}
+ return '<div class="strategy-results">'+[...sums].sort((a,b)=>b[1].g-a[1].g).map(([id,g])=>'<article class="strategy-detail"><div class="strategy-line"><span><b>'+esc(ownName(id))+'</b>'+(S.cards.includes(id)?'':' · 目前未持有')+'</span><strong>'+moneyText(g.g)+'</strong></div><small>'+g.n+' 筆 · 消費 '+moneyText(g.a)+' · '+f1(g.g/g.a*100)+'%</small><p class="nt">'+srcs(D.cards.find(c=>c.id===id))+'</p></article>').join('')+'</div>'
+}
+function strategyChannelRows(s){
+ const groups=new Map();
+ for(const p of strategyPath(s)){const id=p.row.p,g=groups.get(id)||{amount:0,paths:new Map()};g.amount+=cents(p.row.a);
+  const key=p.action?p.action.c+'|'+p.action.pay:'unknown',v=g.paths.get(key)||{amount:0,gain:0,count:0,c:p.action?.c,pay:p.action?.pay};v.amount+=cents(p.row.a);v.gain+=p.gain??0;v.count++;g.paths.set(key,v);groups.set(id,g)}
+ return '<div class="strategy-results">'+[...groups].sort((a,b)=>b[1].amount-a[1].amount).map(([id,g])=>'<article class="strategy-detail"><div class="strategy-line"><b>'+esc(placeName(id))+'</b><strong>'+moneyText(g.amount)+'</strong></div>'+[...g.paths.values()].map(x=>'<div class="strategy-line"><span>'+esc(x.c?ownName(x.c)+' · '+PAY[x.pay]:'未分配／未確認')+' · '+x.count+' 筆<br><small>消費 '+moneyText(x.amount)+'</small></span><strong>'+(x.c?moneyText(x.gain):'—')+'</strong></div>').join('')+'</article>').join('')+'</div>'
+}
+function strategyDetail(p,extra='',headline=''){
+ const row=p.row,head=ymd(row.d)+' · '+placeName(row.p)+' · '+moneyText(cents(row.a));
+ return '<details class="strategy-detail"><summary><span>'+esc(head)+'</span> · '+(p.action?esc(ownName(p.action.c))+' '+moneyText(p.gain):'未分配／未確認')+headline+'</summary>'+(p.action?'<p>'+esc(PAY[p.action.pay])+(p.action.variant?' · '+esc(D.questions[p.action.variant]?.s||p.action.variant):'')+'</p>'+p.items.map(x=>'<p>'+esc(x.lab)+' '+f1(x.rate)+'%：<b>'+moneyText(x.got)+'</b>'+(x.cap!==null?'；該組上限 '+moneyText(x.cap)+'，這筆前剩 '+moneyText(x.left):'')+(x.hit?'（已受上限影響）':'')+(x.qs.length?'<br><small>條件：'+esc(x.qs.map(q=>D.questions[q]?.s||q).join('、'))+'</small>':'')+(x.note?'<br><small>'+esc(x.note)+'</small>':'')+'</p>').join(''):'<p>沒有可確認的回饋選項，或受候選卡張數限制而未分配。並非認定回饋為 0。</p>')+extra+'</details>'
+}
+function renderPlan(res){
+ const {model,single,best,frontier}=res,n=model.rows.length,amount=model.rows.reduce((s,r)=>s+cents(r.a),0),comparable=best.covered===n&&single.covered===n;
+ $('strategyResult').innerHTML=strategyKpis([['預計消費',moneyText(amount)],['組合已知回饋',moneyText(best.total)],['單卡最佳已知回饋',moneyText(single.total)],['相較單卡增加',comparable?moneyText(best.total-single.total):'無法完整比較']])+'<p><b>'+best.used.length+' 張卡 · '+best.covered+'/'+n+' 筆已分配</b>（單卡 '+single.covered+'/'+n+' 筆'+(single.used.length?'，'+esc(ownName(single.used[0])):'')+'）</p><p class="old">'+esc(strategyQuality(best,n))+'</p><p class="old">單卡：'+esc(strategyQuality(single,n))+'</p><h3>卡片張數比較</h3><div class="strategy-results">'+frontier.map((f,i)=>{const r=f.result,prev=frontier[i-1]?.result,delta=prev&&prev.covered===n&&r.covered===n?r.total-prev.total:null;return '<div class="strategy-detail"><div class="strategy-line"><span>最多 '+f.limit+' 張 · '+r.covered+'/'+n+' 筆</span><strong>'+moneyText(r.total)+'</strong></div><small>'+esc(r.used.map(ownName).join('、')||'未分配')+(delta!==null?' · 較前一組增加 '+moneyText(delta):'')+'</small></div>'}).join('')+'</div>'+strategyCardRows(best)+'<h3>各通路怎麼分卡</h3>'+strategyChannelRows(best)+'<h3>逐筆分卡策略</h3><div class="strategy-results">'+strategyPath(best).map(p=>strategyDetail(p)).join('')+'</div><p class="old">未設定結帳日的帳期以月估算；計算採現有資格答案。金額為已建檔的回饋估算，不包含未收錄優惠、年費、付費方案、手續費、點數使用限制及未結構化的信用額度等條件。試算資料版本：'+esc(D.updated)+'。此處沒有向銀行變更方案或提出辦卡申請。</p>'
+}
+function renderLoss(res){
+ const {rows,best,baseline,skipped}=res,n=rows.length;if(!n){$('lossResult').innerHTML='<p>沒有能公平比較的消費。請先確認付款方式、信用卡及有效優惠。</p>'+renderSkipped(skipped);return}
+ const actual=rows.filter(r=>r.actual!==null&&money(r.actual)),booked=rows.filter(r=>r.known),basePath=strategyPath(baseline),alternative=strategyPath(best),origin=new Map(basePath.map(p=>[p.row.id,p])),delta=best.total-baseline.total,better=alternative.filter(p=>p.gain>origin.get(p.row.id).gain).length,changed=alternative.filter(p=>p.action.c!==p.row.c).length;
+ $('lossResult').innerHTML=strategyKpis([['原刷卡重算',moneyText(baseline.total)],['替代組合重算',moneyText(best.total)],['可改善淨差額',moneyText(delta)],['已填實際入帳（'+actual.length+'/'+n+' 筆）',actual.length?moneyText(actual.reduce((s,x)=>s+cents(x.actual),0)):'—']])+'<p class="old">比較 '+n+' 筆，排除 '+skipped.length+' 筆；'+better+' 筆模型回饋提高、'+changed+' 筆建議換卡。已保存的原預估（'+booked.length+' 筆）'+(booked.length?' '+moneyText(booked.reduce((s,x)=>s+cents(x.g),0)):' —')+'；這不是銀行實際損失。期外與排除交易保留既有上限用量；未設定結帳日的帳期以月估算。試算資料版本：'+esc(D.updated)+'。</p><p class="old">'+esc(strategyQuality(best,n))+'</p><h3>逐筆比較</h3><p class="old">差額為正表示該筆可多拿，負表示為保留其他消費上限而改分配；以整月淨差額為準，不能把正差額直接相加。</p><div class="strategy-results">'+alternative.map(p=>{const o=origin.get(p.row.id),diff=p.gain-o.gain;
+  return strategyDetail(p,'<p>原刷卡：'+esc(ownName(p.row.c))+' · '+moneyText(o.gain)+'</p><p class="'+(diff>0?'strategy-positive':diff<0?'strategy-negative':'')+'">模型差額 '+(diff>=0?'+':'−')+moneyText(Math.abs(diff))+'</p><p class="old">實際入帳：'+(p.row.actual===null?'尚未填寫':moneyText(cents(p.row.actual)))+'</p>',' <span class="'+(diff>0?'strategy-positive':diff<0?'strategy-negative':'')+'">'+(diff>=0?'+':'−')+moneyText(Math.abs(diff))+'</span>')
+ }).join('')+'</div><details class="strategy-detail"><summary>本次分析卡片的資料來源</summary>'+[...new Set([...baseline.used,...best.used])].map(id=>'<p><b>'+esc(ownName(id))+'</b>：'+srcs(D.cards.find(c=>c.id===id))+'</p>').join('')+'</details>'+renderSkipped(skipped)
+}
+function renderSkipped(skipped){return skipped.length?'<details class="strategy-detail"><summary>未納入分析 '+skipped.length+' 筆</summary>'+skipped.map(({row,why})=>'<p>'+esc(ymd(row.d)+' · '+placeName(row.p)+' · '+ownName(row.c))+' · '+moneyText(cents(row.a))+'：'+esc(why)+'</p>').join('')+'</details>':''}
+function strategyRun(prefix,fn){
+ const btn=$(prefix+'Run');if(btn.disabled)return;btn.disabled=true;$(prefix+'Result').innerHTML='';$(prefix+'Status').textContent='正在計算回饋與上限…';
+ setTimeout(()=>{try{fn();$(prefix+'Status').textContent='計算完成；記帳資料未修改。'}catch(err){$(prefix+'Status').textContent='無法試算：'+err.message}finally{btn.disabled=false}},30)
+}
+function initStrategy(){
+ $('strategyScope').onchange=()=>{strategyCandidates('strategy',true);strategyInvalidate('strategy')};
+ for(const id of ['strategyLimit','strategyStart','strategyMonth'])$(id).onchange=()=>strategyInvalidate('strategy');
+ $('strategyImport').onclick=strategyImportRows;$('strategyAdd').onclick=()=>{if(strategyRows.length<STRATEGY_MAX){strategyRows.push(newStrategyRow());renderStrategyRows();strategyInvalidate('strategy')}};
+ $('strategyClear').onclick=()=>{if(!strategyRows.some(x=>Number(x.a)>0)||confirm('清空試算清單？')){strategyRows=[newStrategyRow()];renderStrategyRows();strategyInvalidate('strategy')}};
+ $('strategyRun').onclick=()=>strategyRun('strategy',()=>{const rows=validStrategyRows(strategyRows),ids=[...strategyIds];if(!ids.length)throw Error('請至少選一張候選卡。');const seed=$('strategyStart').value==='existing'?S.log:[];renderPlan(planStrategy(rows,ids,+$('strategyLimit').value||3,seed))});
+ for(const id of ['lossMonth','lossScope'])$(id).onchange=()=>{lossCandidatesRefresh(true);strategyInvalidate('loss')};
+ $('lossRun').onclick=()=>strategyRun('loss',()=>{if(!lossIds.size||!ymOk($('lossMonth').value))throw Error('請選擇月份與候選卡。');renderLoss(historicalStrategy($('lossMonth').value,[...lossIds]))});
+ document.addEventListener('change',e=>{const t=e.target,p=t.dataset.strategyCandidate,k=t.dataset.strategyField;if(p==='strategy'||p==='loss'){const set=p==='strategy'?strategyIds:lossIds;if(t.checked)set.add(t.value);else set.delete(t.value);$(p+'Count').textContent=set.size;strategyInvalidate(p)}
+  if(k){const row=strategyRows.find(r=>r.id===t.closest('[data-strategy-row]')?.dataset.strategyRow);if(!row)return;row[k]=t.value;if(k==='p'){if(row.pay!=='any'&&(!place(row.p)||!pays(place(row.p)).includes(row.pay)))row.pay='unknown';t.closest('[data-strategy-row]').querySelector('[data-strategy-field="pay"]').innerHTML=strategyRowPay(row)}strategyInvalidate('strategy')}
+ });
+ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.strategyField;if(k==='a'||k==='d'){const row=strategyRows.find(r=>r.id===t.closest('[data-strategy-row]')?.dataset.strategyRow);if(row){row[k]=t.value;strategyInvalidate('strategy')}}});
+ document.addEventListener('click',e=>{const id=e.target.closest('button')?.dataset.strategyRemove;if(id){strategyRows=strategyRows.filter(r=>r.id!==id);renderStrategyRows();strategyInvalidate('strategy')}});
+}
+
 S=upgrade(ls.get('cards.v1',{}));
 (async()=>{try{const r=await fetch('cards.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json()}catch{$('pn').textContent='…';$('panel').innerHTML='<p>資料載入失敗，請重新整理頁面。</p>';return}
  try{localStorage.setItem('t','1');localStorage.removeItem('t')}catch{$('nomem').hidden=false}
  $('fdate').value=date;$('addbox').open=!S.cards.length;$('camt').value=S.amt;$('upd').textContent=`資料整理於 ${ymd(D.updated)}，共 ${D.cards.length} 張卡。`;
- $('cbank').innerHTML=opt([...new Set(D.cards.map(c=>c.b))].map(b=>[b,b]));$('fbank').innerHTML=opt([['','所有銀行'],...[...new Set(D.cards.map(c=>c.b))].map(b=>[b,b])]);bank();initFeatures();fpay=S.prefs.pay;compareInit();tab('find')})();
+ $('cbank').innerHTML=opt([...new Set(D.cards.map(c=>c.b))].map(b=>[b,b]));$('fbank').innerHTML=opt([['','所有銀行'],...[...new Set(D.cards.map(c=>c.b))].map(b=>[b,b])]);bank();initFeatures();fpay=S.prefs.pay;compareInit();initStrategy();tab('find')})();
 }
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
