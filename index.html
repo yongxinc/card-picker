@@ -63,7 +63,7 @@ h1{margin:12px 0 0;text-align:center;font-size:20px;font-weight:900;line-height:
 .nocard{padding:84px 0 34px;text-align:center}.nocard svg{width:150px;overflow:visible;animation:hop 1.8s ease-in-out infinite;transform-origin:50% 100%}
 .nocard p{margin:14px auto 0;width:fit-content;max-width:calc(100% - 36px);background:var(--panel);border:3px solid var(--ol);border-radius:16px;padding:10px 16px;font-weight:700}
 </style>
-<div id="stage"><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2b2340" stroke-width="3" stroke-linejoin="round" class="ray"><path transform="rotate(0 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(45 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(90 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(135 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(180 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(225 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(270 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(315 50 50)" d="M43 14L50 -4L57 14z"/></g><circle cx="50" cy="50" r="31" fill="light-dark(#ffd23f,#fff3c4)" stroke="#2b2340" stroke-width="4"/><path d="M39 47q3-5 6 0M55 47q3-5 6 0M41 57q9 9 18 0" fill="none" stroke="#2b2340" stroke-width="4" stroke-linecap="round"/></svg><svg class="cl b" viewBox="0 0 120 52" aria-hidden="true"><path d="M22 48a18 18 0 0 1 4-35A24 24 0 0 1 70 12a19 19 0 0 1 28 10a14 14 0 0 1 2 26z"/></svg><svg class="cl c" viewBox="0 0 120 52" aria-hidden="true"><path d="M22 48a18 18 0 0 1 4-35A24 24 0 0 1 70 12a19 19 0 0 1 28 10a14 14 0 0 1 2 26z"/></svg><svg class="hills" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V80Q70 10 150 76Q230 14 310 70Q360 40 400 66V150z" fill="var(--hill)" stroke="var(--ol)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="w">
+<p class="w warn" id="storageWarn" role="alert" hidden>資料無法儲存到此瀏覽器。請立即到設定下載完整備份，重新整理可能遺失變更。</p><div id="stage"><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2b2340" stroke-width="3" stroke-linejoin="round" class="ray"><path transform="rotate(0 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(45 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(90 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(135 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(180 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(225 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(270 50 50)" d="M43 14L50 -4L57 14z"/><path transform="rotate(315 50 50)" d="M43 14L50 -4L57 14z"/></g><circle cx="50" cy="50" r="31" fill="light-dark(#ffd23f,#fff3c4)" stroke="#2b2340" stroke-width="4"/><path d="M39 47q3-5 6 0M55 47q3-5 6 0M41 57q9 9 18 0" fill="none" stroke="#2b2340" stroke-width="4" stroke-linecap="round"/></svg><svg class="cl b" viewBox="0 0 120 52" aria-hidden="true"><path d="M22 48a18 18 0 0 1 4-35A24 24 0 0 1 70 12a19 19 0 0 1 28 10a14 14 0 0 1 2 26z"/></svg><svg class="cl c" viewBox="0 0 120 52" aria-hidden="true"><path d="M22 48a18 18 0 0 1 4-35A24 24 0 0 1 70 12a19 19 0 0 1 28 10a14 14 0 0 1 2 26z"/></svg><svg class="hills" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V80Q70 10 150 76Q230 14 310 70Q360 40 400 66V150z" fill="var(--hill)" stroke="var(--ol)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="w">
 <div class="top"><b>刷哪張卡</b><button id="add" type="button">加到手機桌面</button></div>
 <h1 id="hd"><span class="pre">我現在人在<button id="near" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.500"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/></svg>找附近</button></span><button id="pick" type="button" aria-haspopup="dialog"><svg id="pic" viewBox="0 0 48 48" aria-hidden="true"></svg><span id="pn">…</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></button></h1><div class="seg" role="group" aria-label="看哪些卡"><button type="button" data-view="mine">我的卡</button><button type="button" data-view="all">所有卡</button></div>
 <label class="spend" id="sp">這次刷 <input id="camt" class="num" type="number" inputmode="numeric" min="0" step="100"> 元</label>
@@ -150,6 +150,33 @@ dialog{border:4px solid var(--ol);background:var(--panel);color:var(--ink);paddi
 .nb{border:3px solid var(--ol);border-radius:18px;padding:12px 14px;background:light-dark(#e8f6ff,#33407c);margin-top:4px}.nb h3{margin:0 0 4px}.nb p{margin:0;font-size:15px}.nb .old{font-size:14px;margin-top:10px}.nb .main{width:100%;margin-top:10px}.nb ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.nb li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;border:3px solid var(--ol);border-radius:14px;background:var(--panel);padding:8px 12px;min-height:56px;line-height:1.4}.nb li b{font-weight:900}.nb li span{font-size:14px;color:var(--dim)}.nb li small{grid-column:1/-1;font-size:15px;font-weight:700}
 .pl{display:flex;flex-wrap:wrap;gap:9px 8px}.pl button{min-height:46px;border:3px solid var(--ol);border-radius:14px;background:var(--panel);padding:0 13px;font-weight:700;box-shadow:0 3px 0 var(--ol)}
 .pl button:active{transform:translateY(3px);box-shadow:none}.pl button[aria-pressed=true]{background:var(--sun);color:#2b2340}
+
+/* 功能頁沿用原本圓角、粗框、黃色重點色及卡片角色。 */
+.feature-page{max-width:840px;padding-top:24px}
+.feature-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.feature-head h2{margin:0}.feature-head .old{margin:6px 0 0}.feature-head button{flex:none}
+.feature-box{background:var(--panel);border:3px solid var(--ol);border-radius:22px;padding:16px;margin:14px 0 20px;box-shadow:0 4px 0 var(--ol)}
+.feature-box h3{font-size:19px;margin:0 0 10px}.feature-box p{overflow-wrap:anywhere}
+.feature-box .main,.feature-box .ghost{margin-top:10px}
+.feature-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.feature-filter label{font-weight:700;font-size:14px}.feature-filter .sel,.field{width:100%;min-width:0}
+.field{min-height:48px;border:3px solid var(--ol);border-radius:14px;background:var(--panel);color:var(--ink);padding:8px 10px;font:inherit}
+.feature-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
+.feature-item{border:2px solid var(--line);border-radius:16px;padding:12px;overflow-wrap:anywhere}
+.feature-item h4{font-size:16px;margin:0 0 4px}.feature-item p{margin:4px 0}.feature-item small{display:block;color:var(--dim);font-size:14px}
+.feature-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.feature-actions .txt{margin:0}
+.feature-preview{background:var(--mint);border-radius:14px;padding:10px 12px;margin:14px 0;font-weight:700}.feature-preview p{margin:3px 0}
+.feature-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.feature-kpis>div{background:light-dark(#fff0b3,#5d4d2a);border-radius:14px;padding:10px}.feature-kpis small{display:block;color:var(--dim)}.feature-kpis strong{font-size:23px}
+.feature-item .pill{margin-left:0}
+#logl li{display:block}#logl small{display:block}#logl .txt{margin:0}
+.feature-box .sel{max-width:100%;width:100%}.feature-box .small-btn{width:auto}.feature-head .small-btn{width:auto}
+#txdlg{max-height:90dvh;overflow:auto}#txdlg .field,#txdlg .sel{width:100%}
+#my .feature-box .txt{margin:0}
+nav div{max-width:720px;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 4px;gap:2px}
+nav button{font-size:12px;padding:0 1px;border-radius:13px;min-height:59px;white-space:nowrap}
+@media(min-width:500px){nav button{font-size:14px}}
+@media(max-width:380px){.feature-head{align-items:flex-start}.feature-head .btn{padding:0 10px}.feature-filter{grid-template-columns:1fr}.feature-box{padding:12px}}
 </style>
 <main class="w two" id="work"><section id="panel" aria-live="polite"></section>
 <section id="side">
@@ -161,19 +188,65 @@ dialog{border:4px solid var(--ol);background:var(--panel);color:var(--ink);paddi
 <p class="nb" id="dues" hidden></p><ul id="mlist"></ul>
 <details id="addbox"><summary id="addt">加入我的卡</summary><div class="addrow"><select class="sel" id="cbank" aria-label="銀行"></select><select class="sel" id="ccard" aria-label="信用卡"></select><button class="main" id="cadd" type="button">加入這張</button></div></details>
 <details id="exp" hidden><summary id="expt"></summary><ul id="expl"></ul></details>
-<details id="logbox" hidden><summary id="logt"></summary><div class="mon"><button type="button" id="mprev" aria-label="上個月">‹</button><b id="mname" aria-live="polite"></b><button type="button" id="mnext" aria-label="下個月">›</button></div><div id="mstat"></div><ul id="logl"></ul><p class="old">依帳單計算的上限，有填結帳日就照結帳日算，沒填的用每月 1 日到月底估算。記錄只存在這個瀏覽器，備份碼不包含。</p></details>
-<button class="ghost" id="cal" type="button">把提醒加到行事曆</button>
-<button class="ghost" id="bk" type="button">備份／還原我的卡</button></section>
-<section class="w" id="all" hidden><h2 id="ah"></h2><p class="old">沒有列到的卡，不代表沒有優惠。</p><div class="cards" id="alist"></div></section>
+<div class="feature-box"><h3>帳單與上限追蹤</h3><p class="old">依自行設定的結帳日估算消費週期；實際應繳金額及日期以銀行帳單為準。繳費狀態由你手動標記。</p><div class="feature-list" id="walletBills"></div><button class="ghost" id="cal" type="button">把提醒加到行事曆</button></div></section>
+<section class="w" id="all" hidden><h2 id="ah"></h2><div class="feature-filter"><label>搜尋卡片<input type="search" class="field" id="cardSearch" placeholder="銀行或卡名"></label><label>銀行<select class="sel" id="allBank"></select></label></div><details class="feature-box" id="compareBox">
+ <summary><b>兩卡回饋比較</b></summary>
+ <p class="old">同一筆消費、同一天、同一付款方式比較。已持有的卡使用你目前的條件與記錄；未持有的卡只列已知無條件回饋與理論最高，方便看差距。</p>
+ <div class="feature-filter"><label>第一張卡<select class="sel" id="compareA"></select></label><label>第二張卡<select class="sel" id="compareB"></select></label></div>
+ <div class="feature-filter"><label>通路<select class="sel" id="comparePlace"></select></label><label>付款方式<select class="sel" id="comparePay"></select></label></div>
+ <div class="feature-filter"><label>消費日期<input class="field" type="date" id="compareDate"></label><label>消費金額<input class="field" id="compareAmount" type="number" min="1" max="100000000" step="1" inputmode="numeric"></label></div>
+ <div id="compareResult" role="status"></div>
+</details>
+<p class="old">沒有列到的卡，不代表沒有優惠。</p><div class="cards" id="alist"></div></section>
+<section class="w feature-page" id="records" hidden>
+ <div class="feature-head"><div><h2>消費記錄</h2><p class="old">把每一筆刷卡記下來，回饋上限就能一起追蹤。</p></div><button type="button" class="btn" id="txnNew">＋ 記一筆</button></div>
+ <div class="feature-box">
+  <div class="mon"><button type="button" id="mprev" aria-label="上個月">‹</button><b id="mname" aria-live="polite"></b><button type="button" id="mnext" aria-label="下個月">›</button></div>
+  <div id="mstat"></div>
+  <div class="feature-filter"><label>信用卡<select class="sel" id="logCard"></select></label><label>搜尋店家<input class="field" type="search" id="logSearch" placeholder="店家／備註"></label></div>
+  <p class="old" id="logt"></p><ul id="logl" class="feature-list"></ul>
+  <button type="button" class="ghost" id="csvExport">匯出消費記錄 CSV</button>
+  <p class="old">統計依消費日期；預估回饋與銀行實際入帳分開，未填實際回饋不視為 0。編輯後不回溯重算其他交易。資料只存在此瀏覽器。</p>
+ </div>
+</section>
+<section class="w feature-page" id="tasks" hidden>
+ <div class="feature-head"><div><h2>優惠任務</h2><p class="old">只列已收錄、目前生效的持卡優惠條件。</p></div><button type="button" class="ghost small-btn" id="taskCal">行事曆</button></div>
+ <div class="feature-box"><div class="feature-filter"><label>檢視<select class="sel" id="taskFilter"><option value="pending">待確認／未達成</option><option value="all">全部條件</option></select></label><label>類型<select class="sel" id="taskType"><option value="">全部</option><option value="reg">活動登錄</option><option value="switch">方案切換</option><option value="spend">消費門檻</option><option value="qual">資格條件</option></select></label></div>
+ <p id="taskSummary" class="old"></p><div id="taskList" class="feature-list"></div><p class="old">勾選每月重新確認是你的提醒設定，不代表銀行規定每月登錄。登錄名額、期限與條件仍以官方公告為準。</p></div>
+ <div class="feature-box"><h3>優惠異動</h3><p class="old">比較指定日期前一天和當天的已建檔規則。沒有接續規則只表示資料尚未確認。</p>
+ <div class="feature-filter"><label>異動生效日<input class="field" type="date" id="changeDate"></label><label>卡片<select class="sel" id="changeScope"><option value="mine">我的卡</option><option value="all">所有卡</option></select></label></div><p id="changeSummary" class="old" role="status"></p><div id="changeList" class="feature-list"></div></div>
+</section>
+<section class="w feature-page" id="settings" hidden>
+ <h2>設定</h2>
+ <div class="feature-box"><h3>使用偏好</h3><label class="fl" for="themePref">外觀模式</label><select class="sel" id="themePref"><option value="system">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select>
+ <label class="fl" for="payPref">預設付款方式</label><select class="sel" id="payPref"></select><p class="old">店家有支援時自動套用；仍可在查詢頁改選。</p></div>
+ <div class="feature-box"><h3>完整資料備份</h3><p class="old">包含卡片、條件答案、常用地點、帳單日期、消費記錄、付款狀態與偏好。沒有卡號，也不會上傳。請妥善保管檔案。</p>
+ <button class="main" type="button" id="fullExport">下載完整 JSON 備份</button><label class="fl" for="fullImport">從 JSON 檔案還原</label><input class="field" id="fullImport" type="file" accept=".json,application/json"><div id="importPreview" hidden><p id="importInfo" role="status"></p><button class="btn" type="button" id="importApply">確認覆蓋本機資料</button><button class="txt" type="button" id="importCancel">取消</button></div><p id="backupStatus" role="status" class="old"></p>
+ <button class="ghost" id="bk" type="button">舊版備份碼（不含消費記錄）</button></div>
+ <div class="feature-box"><h3>資料與隱私</h3><p>定位只在本機比對店家；消費資料及設定不會傳送給銀行或伺服器。清除瀏覽器資料會一併刪除記錄。</p><p>資料整理日：<span id="settingsUpdated"></span></p><a href="https://github.com/yongxinc/card-picker/issues" target="_blank" rel="noopener">回報問題或建議</a></div>
+</section>
+<dialog id="txdlg" class="dg" aria-labelledby="txTitle"><h2 id="txTitle">記一筆消費</h2>
+ <form id="txForm"><label class="fl" for="txCard">信用卡</label><select class="sel" id="txCard" required></select>
+ <label class="fl" for="txPlace">消費通路</label><select class="sel" id="txPlace" required></select>
+ <label class="fl" for="txMerchant">實際店名 / 備註（選填）</label><input class="field" id="txMerchant" maxlength="100" placeholder="請勿輸入卡號">
+ <label class="fl" for="txDate">消費日期</label><input class="field" id="txDate" type="date" required>
+ <label class="fl" for="txPay">付款方式</label><select class="sel" id="txPay"></select>
+ <label class="fl" for="txAmount">消費金額（台幣）</label><input class="field" id="txAmount" type="number" min="0.01" max="100000000" step="0.01" inputmode="decimal" required>
+ <label class="fl" for="txActual">實際回饋（台幣等值，選填）</label><input class="field" id="txActual" type="number" min="0" max="100000000" step="0.01" inputmode="decimal" placeholder="尚未入帳可留空">
+ <div class="feature-preview" id="txPreview" role="status"></div><p class="old">回饋以該日期已收錄的規則及目前條件估算；上限不因未確認優惠而延長。歷史交易改動不會重算其他記錄。</p>
+ <button class="main" type="submit">儲存記錄</button><button class="txt" type="button" id="txCancel">取消</button></form></dialog>
+
 <footer><div class="w"><p id="upd"></p><p>內容整理自銀行官網與公開網站，權益會變動，也可能有店家排除條款，刷卡前請以發卡銀行公告為準。點數以 1 點 = 1 元估算。</p><p>卡片的表情跟著回饋變：4% 以上眼睛發亮，2% 以上微笑，不到 2% 打瞌睡。這裡只比較回饋，不是辦卡或理財建議。卡面是示意圖，不是銀行的真實卡面。你選的卡、答案、帳單日和消費記錄只存在這個瀏覽器，不會上傳。請勿輸入卡號。</p></div></footer>
 <nav aria-label="主選單"><div role="tablist">
 <button type="button" role="tab" data-tab="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>刷哪張</button>
 <button type="button" role="tab" data-tab="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"><path d="M3 7.500A2.500 2.500 0 0 1 5.500 5H18v3h1.500A1.500 1.500 0 0 1 21 9.500v8a1.500 1.500 0 0 1-1.500 1.500h-14A2.500 2.500 0 0 1 3 16.500z"/><path d="M16 12h5v3.500h-5z"/></svg>我的卡</button>
-<button type="button" role="tab" data-tab="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M5.500 5h13M3 12.500h18"/></svg>收錄卡片</button></div></nav>
+<button type="button" role="tab" data-tab="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M5.500 5h13M3 12.500h18"/></svg>探索</button><button type="button" role="tab" data-tab="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>記帳</button>
+<button type="button" role="tab" data-tab="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4m-8 7 3 3 5-6"/></svg>任務</button>
+<button type="button" role="tab" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.5" fill="var(--panel)"/><circle cx="16" cy="12" r="2.5" fill="var(--panel)"/><circle cx="8" cy="18" r="2.5" fill="var(--panel)"/></svg>設定</button></div></nav>
 <dialog id="sheet" aria-label="選擇地點"><div class="shead"><input id="sq" type="search" placeholder="搜尋店名，例如 小七、好市多" aria-label="搜尋地點" autocomplete="off"><button type="button" id="sx">關閉</button></div><div class="sbody" id="sb"></div></dialog>
 <dialog id="rdlg" class="dg" aria-labelledby="rt1"><h2 id="rt1">回報錯誤</h2><p id="rinfo"></p><label class="fl" for="rk">哪裡不對</label><select class="sel" id="rk"><option>回饋百分比不對</option><option>回饋上限不對</option><option>期限或活動已變更</option><option>這家店不適用</option><option>資格條件不對</option><option>其他</option></select><label class="fl" for="rn">補充說明</label><textarea id="rn" rows="3" placeholder="正確的內容，或銀行公告的網址"></textarea><button class="main" id="rcopy" type="button">複製回報內容</button><a class="ghost lk" id="rgh" target="_blank" rel="noopener" hidden>到 GitHub 回報</a><p class="old" id="rh2"></p><textarea id="rout" readonly rows="4" aria-label="回報內容" hidden></textarea><button class="txt" id="rx" type="button">關閉</button></dialog>
 <dialog id="cdlg" class="dg" aria-labelledby="ch"><h2 id="ch">把提醒加到行事曆</h2><p>選好後會產生一個行事曆檔案，用手機的行事曆打開就能加入。</p><div id="copts"></div><a class="main lk" id="cget" download="card-reminders.ics">下載行事曆檔案</a><button class="ghost" id="cshare" type="button" hidden>用分享傳到行事曆</button><p id="cmsg" role="status"></p><p class="old">檔案裡有卡片名稱和日期，沒有卡號。之後改了日期要重新加入，請先刪掉舊的提醒。提醒時間可能依你的行事曆設定而不同。</p><button class="txt" id="cx" type="button">關閉</button></dialog>
-<dialog id="bdlg" aria-labelledby="bh"><h2 id="bh">備份碼</h2><div id="bout"><p id="bnow"></p><textarea id="bcode" readonly rows="3" aria-label="我的備份碼"></textarea><button class="main" id="bcopy" type="button">複製備份碼</button></div><h3><label for="bin">用備份碼還原</label></h3><textarea id="bin" rows="3" placeholder="貼上備份碼" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="ghost" id="bload" type="button">還原</button><p id="bmsg" role="status"></p><p class="old">備份碼記的是卡片名稱、條件答案和帳單日，沒有卡號，也不含消費記錄。還原時會和現有的卡合併。改了卡片或答案後，要重新複製一次。</p><button class="txt" id="bx" type="button">關閉</button></dialog>
+<dialog id="bdlg" aria-labelledby="bh"><h2 id="bh">備份碼</h2><div id="bout"><p id="bnow"></p><textarea id="bcode" readonly rows="3" aria-label="我的備份碼"></textarea><button class="main" id="bcopy" type="button">複製備份碼</button></div><h3><label for="bin">用備份碼還原</label></h3><textarea id="bin" rows="3" placeholder="貼上備份碼" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="ghost" id="bload" type="button">還原</button><p id="bmsg" role="status"></p><p class="old">備份碼記的是卡片名稱、條件答案和帳單日，沒有卡號，也不含消費記錄。還原時會和現有的卡合併。改了卡片或答案後，要重新複製一次。完整備份請使用設定頁的 JSON 檔。</p><button class="txt" id="bx" type="button">關閉</button></dialog>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">加到手機桌面</h2><h3>iPhone（Safari）</h3><ol><li>用 Safari 打開這個頁面的連結</li><li>點瀏覽器的「分享」</li><li>選「加入主畫面」，再點「加入」</li></ol><h3>Android（Chrome）</h3><ol><li>用 Chrome 打開這個頁面的連結</li><li>點右上角「⋮」</li><li>選「加到主畫面」或「安裝應用程式」</li></ol><p>在 LINE 或 Facebook 裡打開的話，請先選「用瀏覽器開啟」。</p><button class="main" id="ok" type="button">知道了</button></dialog>
 <script>
 {
@@ -191,10 +264,10 @@ function clean(v){const o=x=>x&&typeof x=='object'&&!Array.isArray(x)?x:{},l=x=>
  for(const[k,x]of Object.entries(o(w.bill))){const b=okBill(x);if(b)r.bill[k]=b}
  r.log=l(w.log).filter(x=>x&&s(x.c)&&s(x.p)&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.a>0&&x.g>=0&&x.u&&typeof x.u=='object');return r}
 let D=null,S=clean(ls.get('cards.v1',{})),date=today(),fpay='',tabn='find',view='',detOpen=false,askOpen=false;const openC=new Set();
-const save=()=>ls.set('cards.v1',S);
+const save=()=>{try{localStorage.setItem('cards.v1',JSON.stringify(S));$('storageWarn').hidden=true;return true}catch{$('storageWarn').hidden=false;return false}};
 // 備份碼：卡片 id 與條件答案，尾端 4 碼檢查有沒有貼漏
 const chk=s=>{let n=7;for(const c of s)n=(n*31+c.charCodeAt(0))%1679616;return n.toString(36).padStart(4,'0')};
-const mkCode=()=>{const k=v=>Object.keys(S.ans).filter(i=>S.ans[i]===v).join('.'),b=btoa([S.cards.join('.'),k(1),k(0),S.cards.filter(i=>S.bill[i]).map(i=>[i,S.bill[i].c,S.bill[i].d].join('~')).join('.')].join('|')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'CARD1-'+b+chk(b)};
+const mkCode=()=>{const k=v=>Object.keys(S.ans).filter(i=>answer(i,today())===v).join('.'),b=btoa([S.cards.join('.'),k(1),k(0),S.cards.filter(i=>S.bill[i]).map(i=>[i,S.bill[i].c,S.bill[i].d].join('~')).join('.')].join('|')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'CARD1-'+b+chk(b)};
 function rdCode(t){const m=/CARD1-([\w-]+)/.exec(t.replace(/\s/g,''));if(!m)return null;const b=m[1].slice(0,-4);if(chk(b)!=m[1].slice(-4))return null;
  try{const[c,y,n,bl=[]]=atob(b.replace(/-/g,'+').replace(/_/g,'/')).split('|').map(x=>x?x.split('.'):[]);return{c,y,n,b:bl}}catch{return null}}
 const catOf=i=>D.places.find(c=>c.id==i)||D.places[0];
@@ -210,7 +283,7 @@ const addM=(ym,n)=>iso(new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7)-1+n,1))).
 const nextDay=(n,from)=>{const a=dayIn(from.slice(0,7),n);return a>=from?a:dayIn(addM(from.slice(0,7),1),n)};
 // 上限的計算區間；「期」有填結帳日時，結帳日隔天起算下一期
 const span=(d,per,cl)=>{const ym=d.slice(0,7);if(per=='季')return d.slice(0,4)+'q'+Math.ceil(+d.slice(5,7)/3);if(per=='週'){const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return iso(t)}return per=='期'&&cl&&d>dayIn(ym,cl)?addM(ym,1):ym};
-const used=(c,r,d)=>{const cl=S.bill[c.id]?.c;let n=0;for(const x of S.log)if(x.c==c.id&&span(x.d,r.per,cl)==span(d,r.per,cl))n+=+x.u[slot(r)]||0;return n};
+const used=(c,r,d)=>{const cl=S.bill[c.id]?.c;let n=0;for(const x of S.log)if(x.id!==ignoreLogId&&x.c==c.id&&span(x.d,r.per,cl)==span(d,r.per,cl))n+=+x.u[slot(r)]||0;return n};
 function evalPay(c,p,d,pay,ok,amt){
  if(p.only&&!p.only.includes(c.id))return null;
  const by={};
@@ -266,9 +339,9 @@ const mv=()=>view?view=='mine':S.cards.length>0;
 const nowPlace=()=>{const c=catOf(S.cat);return c.p.find(x=>x.id==S.place)||c.p[0]};
 // 這張卡目前（和之後）的優惠會用到的條件
 const cardQs=c=>Object.keys(D.questions).filter(i=>c.rules.some(r=>(r.q||[]).includes(i)&&(!r.e||r.e>=today())));
-const QS=a=>`<div class="ask">${a.map(i=>`<div class="q"><span>${esc(D.questions[i].t)}</span><div class="yn" role="group" aria-label="${esc(D.questions[i].s)}"><button type="button" data-q="${i}" data-v="1" aria-pressed="${S.ans[i]===1}">是</button><button type="button" data-q="${i}" data-v="0" aria-pressed="${S.ans[i]===0}">否</button></div></div>`).join('')}</div>`;
+const QS=a=>`<div class="ask">${a.map(i=>`<div class="q"><span>${esc(D.questions[i].t)}</span><div class="yn" role="group" aria-label="${esc(D.questions[i].s)}"><button type="button" data-q="${i}" data-v="1" aria-pressed="${answer(i)===1}">是</button><button type="button" data-q="${i}" data-v="0" aria-pressed="${answer(i)===0}">否</button></div></div>`).join('')}</div>`;
 // 還沒回答、而且答了可能拿更多的題目
-function todo(r,p){const amt=+S.amt||0,un=relevant(r.c,p).filter(i=>S.ans[i]===undefined);if(!un.length)return[];const h=best(r.c,p,date,fpay,i=>S.ans[i]!==0,amt);return h&&h.got>(r.x.now?.got||0)+.004?un:[]}
+function todo(r,p){const amt=+S.amt||0,un=relevant(r.c,p).filter(i=>answer(i)===undefined);if(!un.length)return[];const h=best(r.c,p,date,fpay,i=>answer(i)!==0,amt);return h&&h.got>(r.x.now?.got||0)+.004?un:[]}
 const pct=n=>`${f1(n)}<small>%</small>`;
 const eff=r=>r.eff??r.face;
 function setDeck(rows,keep){
@@ -300,37 +373,37 @@ function panel(){const r=deck[cur],p=nowPlace(),el=$('panel');if(!r){el.innerHTM
  const need=n?[...reqs(n,m?['switch','reg','spend']:['qual','switch','reg','spend']),...n.use.filter(u=>u.min).map(u=>`單筆滿 ${nf(u.min)} 元`)]:[];
  const lim=new Date(new Date(date+'T00:00:00Z')*1+30*864e5).toISOString().slice(0,10),end=n?.use.map(u=>u.e).filter(Boolean).sort()[0];
  const td=m?todo(r,p):[],own=S.cards.includes(c.id);
- const mx=m&&x.max&&x.max.got>(x.now?.got||0)+.004,miss=mx?[...new Set(x.max.use.flatMap(u=>u.q||[]))].filter(j=>S.ans[j]!==1).map(j=>D.questions[j].s):[];
+ const mx=m&&x.max&&x.max.got>(x.now?.got||0)+.004,miss=mx?[...new Set(x.max.use.flatMap(u=>u.q||[]))].filter(j=>answer(j)!==1).map(j=>D.questions[j].s):[];
  el.innerHTML=`<p class="wh">${esc(c.b)} ${esc(c.n)}${n?`<span class="pill">${m?'你拿得到':'最高可拿'}</span>`:''}${!m&&own?'<span class="pill own">你有這張</span>':''}</p><div class="say">${say}</div>
  ${need.length?`<p class="need"><b>${m?'記得':'要達成'}：</b>${need.map(esc).join('、')}</p>`:''}${n?.hit?`<p class="need warn">加碼已到上限，這筆實際是 ${f1(n.rate)}%</p>`:''}${end&&end<=lim?`<p class="need warn">這個回饋到 ${ymd(end)}</p>`:''}
  ${td.length?`<details class="todo1"${askOpen?' open':''}><summary>還有 ${td.length} 題沒答，答了可能拿更多</summary>${QS(td)}</details>`:''}
- ${m?quota(c,p):''}${m&&amt&&n?.got?`<button class="ghost" type="button" id="log1">記下這筆 ${nf(amt)} 元</button><p class="old" id="logm" role="status">刷完再記，下次會自動扣掉已經用掉的上限。</p>`:''}
+ ${m?quota(c,p):''}${m&&amt&&date<=today()?`<button class="ghost" type="button" id="log1">記下這筆 ${nf(amt)} 元</button><p class="old" id="logm" role="status">確認付款方式再存；已知回饋會計入上限。</p>`:''}
  <details class="det"${detOpen?' open':''}><summary>看詳細：等級、上限、期限</summary>
  ${n?mix(n):''}${mx?`<div class="up"><b>條件都達成可以拿 ${f1(x.max.rate)}%${amt?`，${f1(x.max.got)} 元`:''}</b><p>${x.max.pay!=(n?.pay||'card')?`改用 ${esc(PAY[x.max.pay])}。`:''}${miss.length?'還差：'+miss.map(esc).join('、'):''}</p></div>`:''}
  ${m?ladder(c,p,n?.pay||x.max?.pay||'card',n?.face||0):ladder(c,p,r.pay)}${n?facts(n,p,null):''}<p class="need">回饋的是 ${esc(c.unit)}</p>${foot(n,c)}</details>
  ${!m&&!own?`<button class="ghost" type="button" data-own="${c.id}">我有這張，加入我的卡</button>`:''}`}
 // 這張卡在這裡會用到的上限，已經用掉多少
 function quota(c,p){const m=new Map(),put=r=>{const o=m.get(slot(r));if(!o||r.cap>o.cap)m.set(slot(r),r)},d=p?date:today();
- if(p){for(const y of pays(p))for(const r of c.rules)if(r.cap&&fits(r,p,date,y)&&(r.q||[]).every(i=>S.ans[i]===1))put(r)}else for(const r of c.rules)if(r.cap&&(!r.s||r.s<=d)&&(!r.e||r.e>=d)&&(r.q||[]).every(i=>S.ans[i]===1))put(r);
- const a=[...m.values()].map(r=>[r,used(c,r,d)]).filter(x=>x[1]>0);return a.length?`<div class="quota">${a.map(([r,n])=>`<p><b>${esc(r.lab)}</b><span>${{月:'本月',期:'本期',季:'本季',週:'本週'}[r.per]}已拿 ${f1(n)}／${nf(r.cap)} 元${r.cap-n>.5?`，約還能刷 ${nf((r.cap-n)/r.r*100)} 元`:'，已到上限'}</span><i><u style="width:${Math.min(100,n/r.cap*100)}%"></u></i></p>`).join('')}</div>`:''}
+ if(p){for(const y of pays(p))for(const r of c.rules)if(r.cap&&fits(r,p,date,y)&&(r.q||[]).every(i=>answer(i,d)===1))put(r)}else for(const r of c.rules)if(r.cap&&(!r.s||r.s<=d)&&(!r.e||r.e>=d)&&(r.q||[]).every(i=>answer(i,d)===1))put(r);
+ const a=[...m.values()].map(r=>[r,used(c,r,d)]);return a.length?`<div class="quota">${a.map(([r,n])=>`<p><b>${esc(r.lab)}</b><span>${{月:'本月',期:'本期',季:'本季',週:'本週'}[r.per]}已拿 ${f1(n)}／${nf(r.cap)} 元${r.cap-n>.5?`，約還能刷 ${nf((r.cap-n)/r.r*100)} 元`:'，已到上限'}</span><i><u style="width:${Math.min(100,n/r.cap*100)}%"></u></i></p>`).join('')}</div>`:''}
 let lm='';
-function logs(){const now=today().slice(0,7),ms=S.log.map(x=>x.d.slice(0,7)).sort(),lo=ms[0]||now,hi=ms.length&&ms.at(-1)>now?ms.at(-1):now;$('logbox').hidden=!S.log.length;if(!lm||lm<lo||lm>hi)lm=now;
- const tot=a=>[a.reduce((n,x)=>n+x.a,0),a.reduce((n,x)=>n+x.g,0)],a=S.log.filter(x=>x.d.startsWith(lm)).sort((x,y)=>y.d<x.d?-1:y.d>x.d?1:0),[sa,sg]=tot(a),[ta,tg]=tot(S.log.filter(x=>x.d.startsWith(now))),nm=i=>{const c=D.cards.find(c=>c.id==i);return c?c.b+' '+c.n:'已移除的卡'};
- $('logt').textContent=`消費記錄：${+now.slice(5)} 月刷 ${nf(ta)} 元，拿回 ${nf(tg)} 元`;$('mname').textContent=`${lm.slice(0,4)} 年 ${+lm.slice(5)} 月`;$('mprev').disabled=lm<=lo;$('mnext').disabled=lm>=hi;
- const by={};for(const x of a){const o=by[x.c]||(by[x.c]=[0,0,0]);o[0]+=x.a;o[1]+=x.g;o[2]++}const top=Object.entries(by).sort((x,y)=>y[1][1]-x[1][1]),mx=Math.max(...top.map(x=>x[1][1]),.01);
- $('mstat').innerHTML=a.length?`<dl class="sum"><div><dt>刷了</dt><dd class="num">${nf(sa)}</dd></div><div><dt>拿回</dt><dd class="num">${nf(sg)}</dd></div><div><dt>平均回饋</dt><dd class="num">${f1(sg/sa*100)}%</dd></div></dl><h4>各卡拿回多少</h4><div class="bars">${top.map(([i,o])=>`<p><b>${esc(nm(i))}</b><span>${f1(o[1])} 元（${o[2]} 筆，刷 ${nf(o[0])} 元）</span><i><u style="width:${o[1]/mx*100}%"></u></i></p>`).join('')}</div>`:'<p>這個月沒有記錄。</p>';
- $('logl').innerHTML=a.map(x=>`<li><span><b>${esc(ymd(x.d))} ${esc(place(x.p)?.n||'')}</b><small>${esc(nm(x.c))}・刷 ${nf(x.a)} 元・回饋 ${f1(x.g)} 元</small></span><button type="button" class="txt" data-lx="${S.log.indexOf(x)}">刪除</button></li>`).join('')}
+function logs(){logs2()}
 // 行事曆：繳費日每月重複；登錄每月 1 日提醒；到期日同一天的合成一則
 const myCards=()=>D.cards.filter(c=>S.cards.includes(c.id));
 function calData(){const t=today(),cs=myCards(),due=cs.filter(c=>S.bill[c.id]?.d),reg={};let rn=0;
- // 有寫開放日的（例如「15 日 10:00 開放」）在那天提醒，其他的在每月 1 日
- for(const c of cs)for(const i of cardQs(c))if(D.questions[i].k=='reg'&&S.ans[i]!==0){const q=D.questions[i].s,n=+(/(\d+) 日 [\d:]+ 開放/.exec(q)||[0,1])[1],u=c.rules.filter(x=>(x.q||[]).includes(i)).map(x=>x.e||'9').sort().pop();if(u<nextDay(n,t))continue;const o=reg[n]||(reg[n]={l:[],u:''});o.l.push(`${c.b} ${c.n}：${q}`);if(u>o.u)o.u=u;rn++}
+ // 只在使用者選擇每月重新確認時重複；其他登錄安排一次確認提醒。
+ for(const c of cs)for(const i of cardQs(c))if(D.questions[i].k=='reg'){
+ const rules=c.rules.filter(x=>(x.q||[]).includes(i)&&(!x.e||x.e>=t));if(!rules.length)continue;
+ const q=D.questions[i].s,repeat=Object.hasOwn(S.taskMonth,i),n=+(/(\d+) 日 [\d:]+ 開放/.exec(q)||[0,1])[1],u=rules.map(x=>x.e||'9').sort().pop();
+ if(!repeat&&answer(i,t)===1)continue;
+ const day=repeat?nextDay(n,t):t;if(u<day)continue;
+ const k=(repeat?'m':'o')+'-'+day,o=reg[k]||(reg[k]={l:[],u:'',day,n,repeat});o.l.push(c.b+' '+c.n+'：'+q);if(u>o.u)o.u=u;rn++}
  const end={};for(const c of cs)for(const x of c.rules)if(x.e&&x.e>=t&&!c.rules.some(n=>n.sl==x.sl&&(!n.e||n.e>x.e)&&n.at.some(a=>x.at.includes(a))))((end[x.e]||(end[x.e]={}))[c.id]||(end[x.e][c.id]=[c.b+' '+c.n,new Set()]))[1].add(x.lab);
  return{due,reg,rn,end:Object.entries(end).sort()}}
 function ics(on){const d=calData(),t=today(),es=x=>x.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),z=x=>x.replace(/-/g,''),out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//card-picker//reminders//ZH','CALSCALE:GREGORIAN','METHOD:PUBLISH'],st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
  const ev=(id,day,sum,desc,alarm,rule)=>out.push('BEGIN:VEVENT',`UID:${id}@card-picker`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${z(day)}`,`DTEND;VALUE=DATE:${z(plus(day,1))}`,...(rule?['RRULE:'+rule]:[]),'SUMMARY:'+es(sum),'DESCRIPTION:'+es(desc),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+es(sum),'TRIGGER:'+alarm,'END:VALARM','END:VEVENT');
  if(on.due)for(const c of d.due){const n=S.bill[c.id].d,ds=[];for(let k=28;k<=n;k++)ds.push(k);ev('due-'+c.id,nextDay(n,t),`繳卡費：${c.b} ${c.n}`,'3 天前提醒。金額和實際繳款期限請看銀行帳單，遇到假日可能不同。','-P2DT15H','FREQ=MONTHLY;'+(n>28?`BYMONTHDAY=${ds.join(',')};BYSETPOS=-1`:`BYMONTHDAY=${n}`))}
- if(on.reg)for(const[n,o]of Object.entries(d.reg))ev('reg-'+n,nextDay(+n,t),'信用卡活動登錄',o.l.join('\n')+'\n有些活動只要登錄一次，做過就可以略過。名額和時間請看銀行公告。','PT9H',`FREQ=MONTHLY;BYMONTHDAY=${n}`+(o.u!='9'?`;UNTIL=${z(o.u)}`:''))
+ if(on.reg)for(const[k,o]of Object.entries(d.reg))ev('reg-'+k,o.day,'信用卡活動登錄確認',o.l.join('\n')+'\n請以銀行公告確認開放時間、期限及名額。','PT9H',o.repeat?'FREQ=MONTHLY;BYMONTHDAY='+o.n+(o.u!='9'?';UNTIL='+z(o.u):''):'')
  if(on.end)for(const[e,m]of d.end){const v=Object.values(m);ev('end-'+z(e),e,`信用卡優惠到期（${v.length} 張）`,v.map(([n,l])=>`${n}：${[...l].join('、')}`).join('\n')+'\n刷卡前請先看銀行的新公告。',e<plus(t,7)?'PT9H':'-P6DT15H')}
  out.push('END:VCALENDAR');
  // 每行最多 75 個位元組，超過要折行
@@ -339,7 +412,7 @@ let calF=null;
 function calUp(){const on={};document.querySelectorAll('#copts input').forEach(x=>on[x.value]=x.checked);const o=ics(on),a=$('cget');calF=new File([o.txt],'card-reminders.ics',{type:'text/calendar'});if(a.href.startsWith('blob:'))URL.revokeObjectURL(a.href);if(o.n)a.href=URL.createObjectURL(calF);else a.removeAttribute('href');a.style.opacity=o.n?'':'.4';
  let sh=false;try{sh=!!navigator.canShare?.({files:[calF]})}catch{}$('cshare').hidden=!o.n||!sh;$('cmsg').textContent=o.n?`會加入 ${o.n} 個提醒。`:'還沒有選到任何提醒。'}
 function calOpen(){const d=calData(),b=(v,t,n,s)=>`<label class="chk"><input type="checkbox" value="${v}"${n?' checked':' disabled'}><span>${t}<small>${s}</small></span></label>`;
- $('copts').innerHTML=b('due','每月繳費日',d.due.length,d.due.length?`${d.due.length} 張卡，3 天前提醒`:'還沒填繳費日。到「我的卡」點開卡片就能填。')+b('reg','活動登錄',d.rn,d.rn?`每月 ${Object.keys(d.reg).join('、')} 日提醒，共 ${d.rn} 項`:'還沒查到你的卡之後有要登錄的活動')+b('end','優惠到期',d.end.length,d.end.length?`${d.end.map(x=>ymd(x[0])).slice(0,3).join('、')}${d.end.length>3?' 等':''}，7 天前提醒`:'沒有即將到期的優惠');calUp();$('cdlg').showModal()}
+ $('copts').innerHTML=b('due','每月繳費日',d.due.length,d.due.length?`${d.due.length} 張卡，3 天前提醒`:'還沒填繳費日。到「我的卡」點開卡片就能填。')+b('reg','活動登錄',d.rn,d.rn?`共 ${d.rn} 項；只有設定每月重新確認的任務會重複`:'還沒查到你的卡之後有要登錄的活動')+b('end','優惠到期',d.end.length,d.end.length?`${d.end.map(x=>ymd(x[0])).slice(0,3).join('、')}${d.end.length>3?' 等':''}，7 天前提醒`:'沒有即將到期的優惠');calUp();$('cdlg').showModal()}
 // 30 天內到期、又沒有下一期資料的優惠
 function expiry(){const el=$('exp'),t=today(),z=new Date(t+'T00:00:00Z');z.setUTCDate(z.getUTCDate()+30);const lim=z.toISOString().slice(0,10),out=[];
  for(const c of D.cards.filter(c=>S.cards.includes(c.id))){const live=c.rules.filter(r=>(!r.s||r.s<=t)&&(!r.e||r.e>=t)),later=c.rules.some(r=>!r.e||r.e>lim);
@@ -355,7 +428,7 @@ function draw(keep){
  const nr=!m&&$('noreg').checked,fl=[!m&&fbank,fpay&&PAY[fpay],date!=today()&&ymd(date),nr&&'不用登錄'].filter(Boolean);
  $('fbtn').textContent=fl.length?`篩選（${fl.length}）：${fl.join('、')}`:'篩選';$('fbtn').setAttribute('aria-expanded',!$('filt').hidden);$('fclr').hidden=!fl.length;
  let rs;$('goadd').hidden=true;
- if(m){const ok=i=>S.ans[i]===1;
+ if(m){const ok=i=>answer(i)===1;
   rs=D.cards.filter(c=>S.cards.includes(c.id)).map(c=>{const now=best(c,p,date,fpay,ok,amt),max=best(c,p,date,fpay,()=>true,amt);return{c,x:{now,max},face:now?.rate||0,pay:now?.pay||'card',use:now?.use||[],got:now?.got||0}}).sort((a,b)=>b.got-a.got);
   $('rh').textContent=rs.length?`我的 ${rs.length} 張卡，你拿得到多少`:'';
   $('rank').innerHTML=rs.map(r=>{const left=todo(r,p).length;return row(r.c,amt?`${f1(r.got)} 元`:f1(r.face)+'%',[r.x.now&&r.pay!='card'?PAY[r.pay]:'',r.x.now?.hit?'加碼到頂':'',left?`還有 ${left} 題沒答`:''].filter(Boolean).join('・'),r.face)}).join('');
@@ -371,21 +444,21 @@ function draw(keep){
   $('nomsg').textContent=old.length?'這天的新回饋還沒查到，可以先參考下面的舊回饋。':'這個條件下沒有查到回饋，換個付款方式或日期看看。'}
  setDeck(rs,keep);save()}
 // 「我的卡」頁：加卡、一次答完條件、上限用量、記錄、備份
-function my(){const cs=S.cards.map(i=>D.cards.find(c=>c.id==i)).filter(Boolean),un=c=>cardQs(c).filter(i=>S.ans[i]===undefined).length,t=new Set(cs.flatMap(cardQs).filter(i=>S.ans[i]===undefined)).size;
+function my(){const cs=S.cards.map(i=>D.cards.find(c=>c.id==i)).filter(Boolean),un=c=>cardQs(c).filter(i=>answer(i)===undefined).length,t=new Set(cs.flatMap(cardQs).filter(i=>answer(i)===undefined)).size;
  $('mh').textContent=cs.length?`我的 ${cs.length} 張卡`:'我的卡';$('mp').textContent=!cs.length?'加入你有的卡，再回答幾題，「刷哪張」就會算出你拿得到多少。':t?`還有 ${t} 題沒答。沒答的條件會先當作沒達成。`:'條件都回答了。情況有變時，回來改答案就好。';
  $('mlist').innerHTML=cs.map(c=>{const q=cardQs(c),n=un(c);return `<li><details data-c="${c.id}"${openC.has(c.id)?' open':''} style="${esc(skin(c))}"><summary><span class="av">${mug(3)}</span><span class="nm">${esc(c.b)} ${esc(c.n)}<small${n?' class="todo"':''}>${n?`還有 ${n} 題沒答`:q.length?`${q.length} 題都答了`:'沒有要回答的條件'}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>${q.length?QS(q):''}<div class="bill">${[['c','結帳日'],['d','繳費日']].map(([k,t])=>`<label>${t}<select class="sel" data-bill="${k}"><option value="0">沒填</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}"${S.bill[c.id]?.[k]==i+1?' selected':''}>每月 ${i+1} 日</option>`).join('')}</select></label>`).join('')}</div>${quota(c)}${c.note?`<p class="nt">${esc(c.note)}</p>`:''}<button class="txt" type="button" data-del="${c.id}">移除這張卡</button></details></li>`}).join('');
- const du=cs.filter(c=>S.bill[c.id]?.d).map(c=>[nextDay(S.bill[c.id].d,today()),c]).filter(x=>x[0]<=plus(today(),7)).sort((a,b)=>a[0]<b[0]?-1:1);$('dues').hidden=!du.length;$('dues').textContent=du.length?'7 天內要繳費：'+du.map(([d,c])=>`${c.b} ${c.n}（${d==today()?'今天':`${+d.slice(5,7)}/${+d.slice(8)}`}）`).join('、'):'';
- $('cal').hidden=!cs.length;logs();expiry();save()}
-const redraw=()=>tabn=='my'?my():draw(1);
+ const du=cs.filter(c=>S.bill[c.id]?.d).map(c=>[nextDay(S.bill[c.id].d,today()),c]).filter(x=>x[0]<=plus(today(),7)&&!S.paid[x[1].id+'|'+x[0]] ).sort((a,b)=>a[0]<b[0]?-1:1);$('dues').hidden=!du.length;$('dues').textContent=du.length?'7 天內要繳費：'+du.map(([d,c])=>`${c.b} ${c.n}（${d==today()?'今天':`${+d.slice(5,7)}/${+d.slice(8)}`}）`).join('、'):'';
+ $('cal').hidden=!cs.length;walletBills();expiry();save()}
+const redraw=()=>tabn=='my'?my():tabn=='tasks'?taskPage():draw(1);
 function bank(){const n=S.cards.length;if(!n)$('addbox').open=true;$('addt').textContent=n?'再加一張卡':'加入我的卡';$('ccard').innerHTML=opt(D.cards.filter(c=>c.b==$('cbank').value).map(c=>[c.id,c.n+(S.cards.includes(c.id)?'（已加入）':'')]))}
-function all(){$('ah').textContent=`收錄 ${new Set(D.cards.map(c=>c.b)).size} 家銀行、${D.cards.length} 張信用卡`;
- $('alist').innerHTML=[...D.cards].sort((a,b)=>a.b.localeCompare(b.b,'zh-Hant')).map(c=>`<article><div class="flat" style="${esc(skin(c))}">${face(c,'','',3)}</div><p class="nt">回饋 ${esc(c.unit)}。${esc(c.note)}${c.af?`<br><b class="warn">${esc(c.af)}</b>`:''}<br>${okt(c)}依據：${srcs(c)}</p></article>`).join('')}
-function tab(t){tabn=t;$('stage').hidden=$('work').hidden=t!='find';$('my').hidden=t!='my';$('all').hidden=t!='all';document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==t));t=='all'?all():t=='my'?my():draw()}
+function all(){const sel=$('allBank'),bank=sel.value,q=$('cardSearch').value.trim().toLowerCase();sel.innerHTML=opt([['','所有銀行'],...[...new Set(D.cards.map(c=>c.b))].map(b=>[b,b])],bank);$('ah').textContent=`收錄 ${new Set(D.cards.map(c=>c.b)).size} 家銀行、${D.cards.length} 張信用卡`;
+ $('alist').innerHTML=[...D.cards].filter(c=>(!bank||c.b===bank)&&(!q||(c.b+' '+c.n).toLowerCase().includes(q))).sort((a,b)=>a.b.localeCompare(b.b,'zh-Hant')).map(c=>`<article><div class="flat" style="${esc(skin(c))}">${face(c,'','',3)}</div><p class="nt">回饋 ${esc(c.unit)}。${esc(c.note)}${c.af?`<br><b class="warn">${esc(c.af)}</b>`:''}<br>${okt(c)}依據：${srcs(c)}</p></article>`).join('')}
+function tab(t){tabn=t;$('stage').hidden=$('work').hidden=t!='find';for(const p of ['my','all','records','tasks','settings'])$(p).hidden=t!==p;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==t));if(t=='all'){all();compareRender()}else if(t=='my')my();else if(t=='records')recordPage();else if(t=='tasks'){taskPage();changePage()}else if(t=='settings')settingsPage();else draw()}
 // 店家的其他叫法，只用在搜尋
 const ALIAS={711:'711 小七 seven eleven 統一超商',fami:'familymart 全家便利商店',hilife:'hilife 萊爾富',okm:'ok超商 ok便利商店',px:'pxmart 全聯福利中心',rt:'大潤發 rtmart',wan:'家樂福 carrefour',costco:'好市多',costcoweb:'好市多線上購物',costcogas:'好市多加油站',amart:'遠百愛買',simple:'simplemart',watsons:'watsons',cosmed:'cosmed',poya:'poya',mcd:'麥當當 mcdonalds 金拱門',sbux:'starbucks 星爸爸',louisa:'louisa 路易莎咖啡',sushiro:'sushiro',wowprime:'王品牛排 西堤 陶板屋 石二鍋 夏慕尼 品田牧場 藝奇 青花驕 享鴨 和牛涮 尬鍋 肉次方 原燒',rest:'吃飯 小吃 餐飲 美食',bigcity:'巨城 bigcity',skm:'新光三越百貨 三越',sogo:'太平洋崇光 忠孝 復興',feds:'遠百',ue:'ubereats 優食',fp:'熊貓 貓熊 空腹熊貓',shopee:'shopee',momo:'富邦momo',books:'books',coupang:'coupang 火箭速配',taobao:'taobao',cpc:'中油 cpc 加油',fpcc:'台塑石油 加油',npc:'加油',thsr:'高速鐵路 thsr',tra:'火車 臺灣鐵路 區間車 自強號',uber:'優步',taxi:'計程車 小黃 55688',vieshow:'vieshow 電影',ambass:'電影',skcinema:'電影',showcinema:'電影',cashbox:'唱歌 cashbox',holiday:'唱歌',netflix:'網飛',chatgpt:'openai',uniqlo:'優衣庫 gu',ikea:'宜家家居',hola:'和樂家居',tlw:'特力 bq',elife:'elifemall',tk3c:'tkec 燦坤3c',apple:'蘋果 iphone',jp:'東京 大阪 京都 沖繩 福岡 北海道 名古屋',kr:'首爾 釜山 濟州',oth:'國外 海外 出國 美國 歐洲 泰國 香港 新加坡',gen:'其他 一般'};
 const nz=t=>t.toLowerCase().replace(/臺/g,'台').replace(/[\s\-・·‧•.．／/&']/g,'');
 // 附近的店：座標只在手機裡和 stores.json 比對，不會傳出去
-let NR={st:''},ST=null;
+let NR={st:''},ST=null,nearSort='distance';
 const dist=(a,b,c,d)=>{const k=Math.PI/180,x=(d-b)*k*Math.cos((a+c)/2*k),y=(c-a)*k;return Math.hypot(x,y)*6371000};
 async function locate(){NR={st:'load'};sheet();
  try{if(!ST){const q=await fetch('stores.json',{cache:'no-cache'});if(!q.ok)throw 0;ST=await q.json()}}catch{ST=null;NR={st:'err',msg:'附近店家的清單載入失敗。請確認有網路再試一次，或先用搜尋。'};return sheet()}
@@ -395,14 +468,14 @@ async function locate(){NR={st:'load'};sheet();
 function nearest(){const n={},[S0,W,N,E]=ST.bbox;if(NR.a<S0||NR.a>N||NR.b<W||NR.b>E)return null;
  return ST.s.map(x=>[...x,dist(NR.a,NR.b,x[2],x[3])]).filter(x=>x[4]<=1500&&place(x[0])).sort((x,y)=>x[4]-y[4]).filter(x=>{n[x[0]]=(n[x[0]]||0)+1;return n[x[0]]<=(x[0]=='rest'?3:1)}).filter((x,i,a)=>x[0]=='rest'||a.slice(0,i).filter(y=>y[0]!='rest').length<10).sort((x,y)=>(x[0]=='rest')-(y[0]=='rest')||x[4]-y[4])}
 // 這個地點目前最好的一張，算法和「刷哪張」相同
-function top1(p){const m=mv(),amt=Math.max(0,+S.amt||0),ok=i=>!m||S.ans[i]===1;let b=null;for(const c of D.cards){if(m&&!S.cards.includes(c.id))continue;const r=best(c,p,date,'',ok,amt);if(r&&(!b||r.got>b.got+1e-9))b=r}
- return b?`${esc(b.c.b)} ${esc(b.c.n)}，${m?'拿':'最多拿'} ${f1(b.got)}${amt?' 元':'%'}${b.pay!='card'?`（用 ${esc(PAY[b.pay])}）`:''}`:m?'你的卡在這裡沒有查到回饋':'沒有查到回饋'}
+function topForPlace(p){const m=mv(),amt=Math.max(0,+S.amt||0),ok=i=>!m||answer(i)===1;let b=null;for(const c of D.cards){if(m&&!S.cards.includes(c.id))continue;const r=best(c,p,date,'',ok,amt);if(r&&(!b||r.got>b.got+1e-9))b=r}return b}
+function top1(p){const m=mv(),amt=Math.max(0,+S.amt||0),b=topForPlace(p);return b?`${esc(b.c.b)} ${esc(b.c.n)}，${m?'預估拿':'最多拿'} ${f1(b.got)}${amt?' 元':'%'}${b.pay!='card'?`（用 ${esc(PAY[b.pay])}）`:''}`:m?'你的卡在這裡沒有查到回饋':'沒有查到回饋'}
 function nearBox(){const t='<h3>附近的店</h3>',go=x=>`<button class="main" type="button" id="loc">${x}</button>`;
  if(!NR.st)return `${go('找附近的店').replace('class="main"','class="ghost"')}<p class="old">目前收錄新竹地區。位置只在這支手機裡計算，不會上傳或儲存。</p>`;
  if(NR.st=='load')return `<div class="nb" role="status">${t}<p>正在找你附近的店…位置只在這支手機裡計算，不會上傳或儲存。</p></div>`;
  if(NR.st=='err')return `<div class="nb" role="status">${t}<p>${NR.msg}</p>${go('再試一次')}</div>`;
- const l=nearest();if(!l)return `<div class="nb" role="status">${t}<p>你現在不在收錄範圍（${esc(ST.area)}），請用搜尋或從下面選。</p>${go('重新定位')}</div>`;
- return `<div class="nb">${t}<p role="status">${l.length?`1.5 公里內，由近到遠，一般餐廳排最後${NR.acc>100?`。這次定位可能差 ${nf(NR.acc)} 公尺，請確認店名`:''}`:'1.5 公里內沒有收錄的店，請用搜尋或從下面選。'}</p>${l.length?`<ul>${l.map(x=>`<li><button type="button" data-place="${esc(x[0])}"><b>${esc(x[1])}</b><span class="num">${x[4]<1000?Math.max(10,Math.round(x[4]/10)*10)+' m':f1(Math.round(x[4]/100)/10)+' km'}</span>${x[0]=='rest'?'<span>當作一般餐廳計算</span>':x[0]=='cpc'?'<span>回饋多半只限直營站</span>':''}<small>${top1(place(x[0]))}</small></button></li>`).join('')}</ul>`:''}${go('重新定位')}<p class="old">店在百貨或賣場裡面時，回饋可能依百貨計算，請改選那間百貨。清單可能有缺漏或已歇業的店。店家位置 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a></p></div>`}
+ let l=nearest();if(l&&nearSort==='reward')l=l.map(x=>[x,topForPlace(place(x[0]))?.got??-1]).sort((a,b)=>b[1]-a[1]||a[0][4]-b[0][4]).map(x=>x[0]);if(!l)return `<div class="nb" role="status">${t}<p>你現在不在收錄範圍（${esc(ST.area)}），請用搜尋或從下面選。</p>${go('重新定位')}</div>`;
+ return `<div class="nb">${t}<p role="status">${l.length?`1.5 公里內，${nearSort==='reward'?'依目前輸入金額的預估回饋排序（無資料最後）':'由近到遠，一般餐廳排最後'}${NR.acc>100?`。這次定位可能差 ${nf(NR.acc)} 公尺，請確認店名`:''}`:'1.5 公里內沒有收錄的店，請用搜尋或從下面選。'}</p>${l.length?`<div class="pl" role="group" aria-label="附近排序"><button type="button" data-near-sort="distance" aria-pressed="${nearSort==='distance'}">依距離</button><button type="button" data-near-sort="reward" aria-pressed="${nearSort==='reward'}">依回饋</button></div><ul>${l.map(x=>`<li><button type="button" data-place="${esc(x[0])}"><b>${esc(x[1])}</b><span class="num">${x[4]<1000?Math.max(10,Math.round(x[4]/10)*10)+' m':f1(Math.round(x[4]/100)/10)+' km'}</span>${x[0]=='rest'?'<span>當作一般餐廳計算</span>':x[0]=='cpc'?'<span>回饋多半只限直營站</span>':''}<small>${top1(place(x[0]))}</small></button></li>`).join('')}</ul>`:''}${go('重新定位')}<p class="old">店在百貨或賣場裡面時，回饋可能依百貨計算，請改選那間百貨。清單可能有缺漏或已歇業的店。店家位置 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a></p></div>`}
 function sheet(){const raw=$('sq').value.trim(),k=nz(raw),p=nowPlace();
  const fv=S.fav.map(place).filter(Boolean),isf=S.fav.includes(p.id),chip=x=>`<button type="button" data-place="${x.id}" aria-pressed="${x==p}">${esc(x.n)}</button>`,hit=(c,x)=>!k||nz(c.n+' '+x.n).includes(k)||(ALIAS[x.id]||'').split(' ').some(a=>nz(a).includes(k)||(k.length>2&&nz(a).length>1&&k.includes(nz(a))));
  $('sb').innerHTML=(k?'':nearBox()+`<h3>常用地點</h3>${fv.length?`<div class="pl">${fv.map(chip).join('')}</div>`:''}<button class="txt" type="button" id="favb">${isf?`把「${esc(p.n)}」從常用移除`:`把「${esc(p.n)}」加到常用`}</button>`)+(D.places.map(c=>{const m=c.p.filter(x=>hit(c,x));return m.length?`<h3><svg viewBox="0 0 48 48" aria-hidden="true">${I(PIC[c.id]||PIC.other)}</svg>${esc(c.n)}</h3><div class="pl">${m.map(chip).join('')}</div>`:''}).join('')||`<p>沒有收錄「${esc(raw)}」。沒有專屬加碼的店，可以先用下面的方式估算：</p><div class="pl"><button type="button" data-place="gen">當作一般消費</button><button type="button" data-place="rest">當作一般餐廳</button></div>`)}
@@ -415,19 +488,18 @@ function report(){const p=nowPlace(),c=rep,t=`【刷哪張卡 回報】\n卡片�
 $('rk').onchange=$('rn').oninput=report;
 document.addEventListener('click',e=>{if(e.target==$('sheet'))return $('sheet').close();const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(b.id=='add')return $('dlg').showModal();if(b.id=='ok')return $('dlg').close();if(b.id=='sx')return $('sheet').close();if(b.id=='bx')return $('bdlg').close();if(b.id=='cx')return $('cdlg').close();if(b.id=='rx')return $('rdlg').close();if(!D)return;
+ if(s.nearSort){nearSort=s.nearSort;sheet();return}
  if(s.rep){rep=D.cards.find(c=>c.id==s.rep);$('rn').value='';$('rk').selectedIndex=0;$('rout').hidden=true;$('rinfo').textContent=`${rep.b} ${rep.n}・${nowPlace().n}`;report();$('rdlg').showModal();return}
  if(b.id=='cal')return calOpen();
  if(b.id=='cshare'){navigator.share({files:[calF],title:'信用卡提醒'}).catch(e=>{if(e.name!='AbortError')$('cmsg').textContent='這個瀏覽器不能分享檔案，請改用下載。'});return}
  if(b.id=='mprev'||b.id=='mnext'){lm=addM(lm,b.id=='mprev'?-1:1);logs();return}
  if(b.id=='rcopy')return copy($('rout'),b);
  if(b.id=='favb'){const i=nowPlace().id;S.fav=S.fav.includes(i)?S.fav.filter(x=>x!=i):[i,...S.fav];save();sheet();$('favb').focus();return}
- if(b.id=='log1'){const x=deck[cur]?.x?.now,a=+S.amt||0;if(!x||!a)return;const u={};x.use.forEach((r,i)=>{if(r.cap)u[slot(r)]=(u[slot(r)]||0)+Math.round(x.gots[i]*100)/100});
-  const z=new Date(today()+'T00:00:00Z');z.setUTCDate(z.getUTCDate()-800);const old=z.toISOString().slice(0,10);S.log=[...S.log.filter(l=>l.d>=old),{c:deck[cur].c.id,p:nowPlace().id,d:date,a,g:Math.round(x.got*100)/100,u}];draw(1);const m=$('logm');if(m)m.textContent='已記下。記錯了可以到「消費記錄」刪除。';return}
- if(s.lx!==undefined){S.log.splice(+s.lx,1);my();return}
+ if(b.id=='log1'){const r=deck[cur],a=+S.amt||0;if(!r||!a||date>today())return;openTxn(null,{c:r.c.id,p:nowPlace().id,d:date,pay:r.x?.now?.pay||fpay||'',a,actual:null,merchant:''});return}
  if(b.id=='bk'){const n=S.cards.length;$('bout').hidden=!n;if(n){$('bcode').value=mkCode();$('bnow').textContent=`你有 ${n} 張卡。把這串存到備忘錄或 LINE Keep，換手機或換瀏覽器時貼回來就好。`}$('bin').value='';$('bmsg').textContent='';$('bdlg').showModal();return}
  if(b.id=='bcopy')return copy($('bcode'),b);
  if(b.id=='bload'){const r=rdCode($('bin').value);if(!r){$('bmsg').textContent='備份碼不完整，請整串重新複製再貼上。';return}
-  const has=r.c.filter(i=>D.cards.some(c=>c.id==i)),gone=r.c.length-has.length;S.cards=[...new Set([...S.cards,...has])];for(const i of r.y)if(D.questions[i])S.ans[i]=1;for(const i of r.n)if(D.questions[i])S.ans[i]=0;for(const t of r.b){const[i,c,d]=t.split('~'),b=okBill({c,d});if(b&&has.includes(i))S.bill[i]=b}
+  const has=r.c.filter(i=>D.cards.some(c=>c.id==i)),gone=r.c.length-has.length;S.cards=[...new Set([...S.cards,...has])];for(const i of r.y)if(D.questions[i])setAnswer(i,1,today());for(const i of r.n)if(D.questions[i])setAnswer(i,0,today());for(const t of r.b){const[i,c,d]=t.split('~'),b=okBill({c,d});if(b&&has.includes(i))S.bill[i]=b}
   $('addbox').open=!S.cards.length;bank();view='';tab('my');$('bmsg').textContent=`已還原 ${has.length} 張卡。${gone?`有 ${gone} 張已經沒有收錄。`:''}`;$('bout').hidden=!S.cards.length;$('bcode').value=mkCode();$('bnow').textContent=`你現在有 ${S.cards.length} 張卡。`;return}
  if(b.id=='more'){more=true;draw(1)}
  else if(s.tab||s.tab2){more=false;tab(s.tab||s.tab2);scrollTo(0,0)}
@@ -437,13 +509,13 @@ document.addEventListener('click',e=>{if(e.target==$('sheet'))return $('sheet').
  else if(s.own){view='all';S.cards.push(s.own);openC.add(s.own);bank();draw(1);$('panel').querySelector('.det>summary')?.focus({preventScroll:true})}
  else if(b.id=='near'||b.id=='loc'){if(b.id=='near'){$('sq').value='';sheet();$('sheet').showModal();document.activeElement.blur()}$('sb').scrollTo(0,0);locate()}
  else if(b.id=='pick'){NR={st:''};$('sq').value='';sheet();$('sheet').showModal();document.activeElement.blur();$('sb').scrollTo(0,0)}
- else if(s.place){const c=D.places.find(c=>c.p.some(x=>x.id==s.place));S.cat=c.id;S.place=s.place;more=false;$('sheet').close();draw()}
+ else if(s.place){const c=D.places.find(c=>c.p.some(x=>x.id==s.place));S.cat=c.id;S.place=s.place;if(S.prefs.pay&&pays(place(s.place)).includes(S.prefs.pay))fpay=S.prefs.pay;more=false;$('sheet').close();draw()}
  else if(b.id=='prev')goTo(cur-1,1);else if(b.id=='next')goTo(cur+1,1);
  else if(s.i!==undefined)goTo(+s.i,1);
  else if(s.id){goTo(deck.findIndex(r=>r.c.id==s.id));scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
  else if(b.id=='cadd'){const v=$('ccard').value;if(v&&!S.cards.includes(v)){S.cards.push(v);openC.clear();openC.add(v);view=''}bank();$('ccard').value=v;my();document.querySelector(`#mlist [data-c="${v}"]`)?.scrollIntoView({block:'nearest'})}
- else if(s.del){S.cards=S.cards.filter(x=>x!=s.del);delete S.bill[s.del];openC.delete(s.del);bank();my()}
- else if(s.q){const v=+s.v;const bx=b.closest('[data-c]')?.dataset.c;S.ans[s.q]=S.ans[s.q]===v?undefined:v;redraw();(document.querySelector(`${tabn=='my'?`#mlist [data-c="${bx}"]`:'#panel'} [data-q="${s.q}"][data-v="${v}"]`)||document.querySelector('#panel [data-q],#panel .det>summary'))?.focus({preventScroll:true})}});
+ else if(s.del){S.cards=S.cards.filter(x=>x!=s.del);openC.delete(s.del);bank();my()}
+ else if(s.q){const v=+s.v;const bx=b.closest('[data-c]')?.dataset.c;setAnswer(s.q,answer(s.q)===v?undefined:v,dateForAnswer());redraw();(document.querySelector(`${tabn=='my'?`#mlist [data-c="${bx}"]`:'#panel'} [data-q="${s.q}"][data-v="${v}"]`)||document.querySelector('#panel [data-q],#panel .det>summary'))?.focus({preventScroll:true})}});
 // 記住哪些區塊是展開的，重畫後維持原狀
 document.addEventListener('toggle',e=>{const t=e.target;if(!t.isConnected||!t.matches)return;if(t.matches('.det'))detOpen=t.open;else if(t.matches('.todo1'))askOpen=t.open;else if(t.dataset.c)t.open?openC.add(t.dataset.c):openC.delete(t.dataset.c)},true);
 $('deck').addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();const i=Math.max(0,Math.min(deck.length-1,cur+(e.key=='ArrowRight'?1:-1)));goTo(i,1);$('deck').children[i].focus({preventScroll:true})}});
@@ -452,9 +524,176 @@ $('mlist').addEventListener('change',e=>{const k=e.target.dataset.bill;if(!k)ret
 $('fpay').onchange=e=>{fpay=e.target.value;draw(1)};
 $('fdate').onchange=e=>{date=e.target.value||today();draw(1)};
 $('camt').oninput=e=>{S.amt=e.target.value;more=false;draw(mv()?1:2)};
+// 本機狀態擴充：維持 cards.v1 相容，每筆記錄有穩定 ID。
+const goodKey=k=>typeof k==='string'&&/^[\w-]{1,100}$/.test(k)&&!['__proto__','constructor','prototype'].includes(k);
+const goodDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+const money=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=100000000;
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const safeObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+function upgrade(v){
+ const t=clean(v),r=safeObj(v)?v:{},ids=new Set();
+ // 保留既有未填付款方式的交易，不擅自猜直接刷卡。
+ t.log=t.log.filter(x=>goodKey(x.c)&&goodKey(x.p)&&goodDate(x.d)&&money(+x.a)&&+x.a>0&&money(+x.g)&&safeObj(x.u)).map(x=>{
+  const u=Object.fromEntries(Object.entries(x.u).filter(([k,n])=>goodKey(k)&&money(+n)).map(([k,n])=>[k,+n]));let id=goodKey(x.id)&&!ids.has(x.id)?x.id:uid();ids.add(id);
+  return {id,c:x.c,p:x.p,d:x.d,a:+x.a,g:+x.g,u,pay:Object.hasOwn(PAY,x.pay)?x.pay:'',merchant:typeof x.merchant==='string'?x.merchant.slice(0,100):'',actual:money(x.actual)?x.actual:null,known:x.known!==false,asof:goodDate(x.asof)?x.asof:null};
+ });
+ t.ans=Object.fromEntries(Object.entries(t.ans).filter(([k])=>goodKey(k)));t.bill=Object.fromEntries(Object.entries(t.bill).filter(([k])=>goodKey(k)));
+ t.cards=t.cards.filter(goodKey);t.fav=t.fav.filter(goodKey);
+ const p=safeObj(r.prefs)?r.prefs:{};t.prefs={theme:['system','light','dark'].includes(p.theme)?p.theme:'system',pay:Object.hasOwn(PAY,p.pay)?p.pay:''};
+ t.taskMonth=Object.fromEntries(Object.entries(safeObj(r.taskMonth)?r.taskMonth:{}).filter(([k,n])=>goodKey(k)&&typeof n==='string'&&(n===''||/^\d{4}-(0[1-9]|1[0-2])$/.test(n))));
+ t.paid=Object.fromEntries(Object.entries(safeObj(r.paid)?r.paid:{}).filter(([k,n])=>/^[\w-]{1,100}\|\d{4}-\d\d-\d\d$/.test(k)&&goodDate(k.split('|')[1])&&n===true));
+ return t;
+}
+const active=(r,d)=>(!r.s||r.s<=d)&&(!r.e||r.e>=d);
+const ownName=id=>{const c=D.cards.find(c=>c.id===id);return c?c.b+' '+c.n:'未收錄卡片（'+id+'）'};
+const placeName=id=>place(id)?.n||'未收錄通路（'+id+'）';
+const dateForAnswer=()=>tabn==='find'?date:today();
+function answer(i,d=dateForAnswer()){if(Object.hasOwn(S.taskMonth,i)&&S.taskMonth[i]!==d.slice(0,7))return undefined;return S.ans[i]}
+function setAnswer(i,v,d=today()){if(v===undefined)delete S.ans[i];else S.ans[i]=v;if(Object.hasOwn(S.taskMonth,i))S.taskMonth[i]=v===undefined?'':d.slice(0,7)}
+function theme(){if(S.prefs.theme==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=S.prefs.theme}
+function fileDownload(name,type,data){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+const backupEnvelope=()=>({format:'card-picker-backup',version:1,exportedAt:new Date().toISOString(),state:S});
+let pendingImport=null,editId=null;
+function strictBackup(data){
+ if(!safeObj(data)||data.format!=='card-picker-backup'||data.version!==1||!safeObj(data.state))throw Error('不支援的備份格式或版本。');
+ const s=data.state;for(const k of ['cards','fav','log'])if(!Array.isArray(s[k]))throw Error('備份缺少 '+k+'。');
+ for(const k of ['ans','bill','prefs','paid','taskMonth'])if(!safeObj(s[k]))throw Error('備份缺少 '+k+'。');
+ if(s.log.length>100000||!s.cards.every(goodKey)||!s.fav.every(goodKey))throw Error('備份內容不正確。');
+ if(Object.entries(s.ans).some(([k,v])=>!goodKey(k)||(v!==0&&v!==1))||Object.entries(s.bill).some(([k,b])=>!goodKey(k)||!safeObj(b)||!Number.isInteger(b.c)||!Number.isInteger(b.d)||b.c<0||b.c>31||b.d<0||b.d>31||!(b.c||b.d)))throw Error('備份內有無效的卡片條件或帳單日期。');
+ if(!['system','light','dark'].includes(s.prefs.theme)||(s.prefs.pay!==''&&!Object.hasOwn(PAY,s.prefs.pay))||Object.entries(s.taskMonth).some(([k,v])=>!goodKey(k)||typeof v!=='string'||(v!==''&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(v)))||Object.entries(s.paid).some(([k,v])=>!goodKey(k.split('|')[0])||!goodDate(k.split('|')[1])||k.split('|').length!==2||v!==true))throw Error('備份內的偏好或任務設定無效。');
+ const n=upgrade(s);
+ if(n.log.length!==s.log.length||n.cards.length!==s.cards.length||n.fav.length!==s.fav.length||new Set(s.log.map(x=>x?.id)).size!==s.log.length||s.log.some(x=>!goodKey(x?.id)||!safeObj(x.u)||Object.entries(x.u).some(([k,v])=>!goodKey(k)||!money(v))||!money(x.a)||!money(x.g)||(x.actual!==null&&!money(x.actual))||(x.pay!==''&&!Object.hasOwn(PAY,x.pay))||typeof x.known!=='boolean'||typeof x.merchant!=='string'||x.merchant.length>100||(x.asof!==null&&!goodDate(x.asof))))throw Error('備份內有無效或重複的消費記錄，未匯入。');
+ return n;
+}
+function settingsPage(){$('themePref').value=S.prefs.theme;$('payPref').innerHTML=opt([['','不限（選最高回饋）'],...Object.entries(PAY)],S.prefs.pay);$('settingsUpdated').textContent=D.updated}
+function initFeatures(){
+ theme();$('changeDate').value=today().slice(5)==='01-01'?today():today().slice(5)>='12-01'?(+today().slice(0,4)+1)+'-01-01':today();
+ $('changeScope').value=S.cards.length?'mine':'all';$('txDate').max=today();$('themePref').onchange=e=>{S.prefs.theme=e.target.value;theme();save()};
+ $('payPref').onchange=e=>{S.prefs.pay=e.target.value;fpay=S.prefs.pay;save()};
+ $('fullExport').onclick=()=>fileDownload('card-picker-backup-'+today()+'.json','application/json',JSON.stringify(backupEnvelope(),null,2));
+ $('fullImport').onchange=async e=>{const input=e.target,f=input.files[0];pendingImport=null;$('importPreview').hidden=true;$('backupStatus').textContent='';if(!f)return;
+  try{if(f.size>20*1024*1024)throw Error('備份檔超過 20 MB。');const imported=strictBackup(JSON.parse(await f.text()));if(input.files[0]!==f)return;pendingImport=imported;
+   const unknown=imported.cards.filter(id=>!D.cards.some(c=>c.id===id)).length;
+   $('importInfo').textContent='備份內有 '+imported.cards.length+' 張卡、'+imported.log.length+' 筆記錄'+(unknown?'（'+unknown+' 張卡目前未收錄，仍保存 ID）':'')+'。確認後會取代本機 '+S.log.length+' 筆記錄及所有設定。';$('importPreview').hidden=false
+  }catch(err){if(input.files[0]===f)$('backupStatus').textContent='無法還原：'+err.message}
+ };
+ $('importCancel').onclick=()=>{pendingImport=null;$('importPreview').hidden=true;$('fullImport').value='';$('backupStatus').textContent='已取消，未更動資料。'};
+ $('importApply').onclick=()=>{if(!pendingImport||!confirm('確定用此備份取代本機全部資料？建議先下載目前備份。'))return;S=pendingImport;pendingImport=null;theme();save();openC.clear();lm='';view='';fpay=S.prefs.pay;date=today();$('fdate').value=date;$('camt').value=S.amt;bank();settingsPage();$('importPreview').hidden=true;$('fullImport').value='';$('backupStatus').textContent='已還原完整資料。'};
+ $('txnNew').onclick=()=>openTxn();$('txCancel').onclick=()=>$('txdlg').close();
+ for(const id of ['txCard','txPlace','txDate','txPay','txAmount','txActual','txMerchant'])$(id).addEventListener('input',()=>{if(id==='txPlace')txnPays();previewTxn()});
+ $('txForm').onsubmit=e=>{e.preventDefault();commitTxn()};
+ $('logCard').onchange=$('logSearch').oninput=()=>logs();$('csvExport').onclick=exportCsv;
+ $('taskFilter').onchange=$('taskType').onchange=taskPage;$('taskCal').onclick=calOpen;
+ $('changeDate').onchange=$('changeScope').onchange=changePage;
+ $('cardSearch').oninput=$('allBank').onchange=all;
+}
+function txnPays(v=$('txPay').value){const p=place($('txPlace').value);const choices=p?pays(p):[];$('txPay').innerHTML=opt([['','未填／不知道'],...choices.map(x=>[x,PAY[x]])],choices.includes(v)?v:'')}
+function openTxn(id=null,preset=null){
+ const old=S.log.find(x=>x.id===id);editId=old?.id||null;
+ const v=old||preset||{c:S.cards.find(i=>D.cards.some(c=>c.id===i))||'',p:nowPlace().id,d:today(),pay:S.prefs.pay||'card',a:'',actual:null,merchant:''};
+ $('txTitle').textContent=old?'編輯消費記錄':'記一筆消費';
+ const cs=D.cards.filter(c=>S.cards.includes(c.id)||c.id===v.c);
+ $('txCard').innerHTML=opt([['','選擇卡片'],...cs.map(c=>[c.id,c.b+' '+c.n]),...(v.c&&!cs.some(c=>c.id===v.c)?[[v.c,ownName(v.c)]]:[])],v.c);
+ $('txPlace').innerHTML=D.places.map(c=>'<optgroup label="'+esc(c.n)+'">'+opt(c.p.map(p=>[p.id,p.n]),v.p)+'</optgroup>').join('')+(!place(v.p)?opt([[v.p,placeName(v.p)]],v.p):'');
+ $('txPlace').value=v.p;txnPays(v.pay);$('txDate').value=v.d;$('txDate').max=today();$('txAmount').value=v.a;$('txActual').value=v.actual??'';$('txMerchant').value=v.merchant||'';
+ if(old?.pay&&!pays(place(v.p)||{}).includes(old.pay))$('txPay').add(new Option(PAY[old.pay],old.pay,true,true));
+ previewTxn();$('txdlg').showModal();
+}
+function readTxn(){return {c:$('txCard').value,p:$('txPlace').value,d:$('txDate').value,pay:$('txPay').value,a:Number($('txAmount').value),actual:$('txActual').value===''?null:Number($('txActual').value),merchant:$('txMerchant').value.trim()}}
+const unchanged=(x,v)=>x&&['c','p','d','pay','a'].every(k=>x[k]===v[k]);
+let ignoreLogId=null;
+function txnEstimate(v){
+ const old=S.log.find(x=>x.id===editId);if(unchanged(old,v))return {g:old.g,u:old.u,known:old.known,asof:old.asof,retained:true};
+ const c=D.cards.find(c=>c.id===v.c),p=place(v.p);if(!c||!p||!goodDate(v.d)||v.d>today()||!money(v.a)||!v.a||!pays(p).includes(v.pay))return {g:0,u:{},known:false,asof:D.updated};
+ let x;ignoreLogId=editId;try{x=evalPay(c,p,v.d,v.pay,i=>answer(i,v.d)===1,v.a)}finally{ignoreLogId=null}
+ if(!x)return {g:0,u:{},known:false,asof:D.updated};
+ const u={};x.use.forEach((r,i)=>{if(r.cap)u[slot(r)]=round((u[slot(r)]||0)+x.gots[i])});
+ return {g:round(x.got),u,known:true,asof:D.updated};
+}
+function previewTxn(){const v=readTxn(),x=txnEstimate(v);$('txPreview').textContent=!(v.a>0)?'輸入金額後試算回饋。':x.known?'預估回饋 NT$ '+f1(x.g)+(x.retained?'（保留原始試算）':'（依可用上限估算）'):'未能確認回饋；仍可記帳，但不會扣除未知的上限。'}
+function commitTxn(){
+ const v=readTxn(),old=S.log.find(x=>x.id===editId);
+ if(!goodKey(v.c)||!goodKey(v.p)||!goodDate(v.d)||v.d>today()||!money(v.a)||!v.a||(v.actual!==null&&!money(v.actual)))return;
+ if(!unchanged(old,v)&&S.log.some(x=>x.id!==editId&&['c','p','d','pay','a'].every(k=>x[k]===v[k]))&&!confirm('已有一筆相同的卡片、日期、通路、付款方式與金額。仍要儲存？'))return;
+ if(old&&!unchanged(old,v)&&!confirm('變更交易條件會以目前已建檔的規則和答案重算這筆預估回饋，不會重算其他交易。確定儲存？'))return;
+ const {retained,...estimated}=txnEstimate(v),x={...v,...estimated,id:old?.id||uid()};
+ if(old)S.log=S.log.map(z=>z.id===old.id?x:z);else S.log.push(x);
+ save();lm=v.d.slice(0,7);$('txdlg').close();tab('records');scrollTo(0,0);
+}
+function recordPage(){const sel=$('logCard'),v=sel.value;sel.innerHTML=opt([['','所有信用卡'],...[...new Set([...S.cards,...S.log.map(x=>x.c)])].map(id=>[id,ownName(id)])],v);logs()}
+function logs2(){
+ const now=today().slice(0,7),ms=S.log.map(x=>x.d.slice(0,7)).sort(),lo=ms[0]&&ms[0]<now?ms[0]:now,hi=ms.at(-1)>now?ms.at(-1):now;if(!lm)lm=now;
+ $('mname').textContent=lm.slice(0,4)+' 年 '+(+lm.slice(5))+' 月';$('mprev').disabled=lm<=lo;$('mnext').disabled=lm>=hi;
+ const q=$('logSearch').value.trim().toLowerCase(),id=$('logCard').value,a=S.log.filter(x=>x.d.startsWith(lm)&&(!id||x.c===id)&&(!q||[placeName(x.p),x.merchant,ownName(x.c)].join(' ').toLowerCase().includes(q))).sort((x,y)=>y.d.localeCompare(x.d));
+ const total=a.reduce((n,x)=>n+x.a,0),estimate=a.filter(x=>x.known).reduce((n,x)=>n+x.g,0),confirmed=a.filter(x=>x.actual!==null),actual=confirmed.reduce((n,x)=>n+x.actual,0),unknown=a.filter(x=>!x.known).length;
+ $('mstat').innerHTML='<div class="feature-kpis">'+[['消費總額','NT$ '+f1(total)],['已知預估回饋',a.some(x=>x.known)?'NT$ '+f1(estimate):'—'],['實際已填回饋',confirmed.length?'NT$ '+f1(actual):'—'],['待確認預估',unknown+' 筆']].map(([k,v])=>'<div><small>'+k+'</small><strong class="num">'+v+'</strong></div>').join('')+'</div><p class="old">實際回饋已填 '+confirmed.length+'／'+a.length+' 筆。</p>';
+ const groups=new Map();for(const x of a){const t=groups.get(x.c)||{a:0,g:0,n:0};t.a+=x.a;t.g+=x.known?x.g:0;t.n++;groups.set(x.c,t)}
+ if(groups.size)$('mstat').innerHTML+='<h4>各卡消費</h4><div class="bars">'+[...groups].sort((a,b)=>b[1].a-a[1].a).map(([id,t])=>'<p><b>'+esc(ownName(id))+'</b><span>'+t.n+' 筆・NT$ '+f1(t.a)+'</span><i><u style="width:'+Math.min(100,t.a/(total||1)*100)+'%"></u></i></p>').join('')+'</div>';
+ $('logt').textContent=a.length+' 筆記錄';$('logl').innerHTML=a.length?a.map(x=>'<li class="feature-item"><h4>'+esc(x.merchant||placeName(x.p))+' · NT$ '+f1(x.a)+'</h4><small>'+esc(ymd(x.d))+'・'+esc(ownName(x.c))+'・'+esc(PAY[x.pay]||'未填付款方式')+'</small><p>預估 '+(x.known?'NT$ '+f1(x.g):'未確認')+'｜實際 '+(x.actual===null?'未填':'NT$ '+f1(x.actual))+'</p><div class="feature-actions"><button class="txt" data-txedit="'+esc(x.id)+'" type="button">編輯</button><button class="txt" data-txdelete="'+esc(x.id)+'" type="button">刪除</button></div></li>').join(''):'<li class="old">這個篩選範圍沒有消費記錄。可用右上角新增。</li>';
+}
+function exportCsv(){
+ const cell=v=>{let s=String(v??'');if(/^[\s]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const rows=[['日期','信用卡','通路','店名／備註','付款方式','消費金額','預估回饋','實際回饋','資料版本'],...S.log.map(x=>[x.d,ownName(x.c),placeName(x.p),x.merchant,PAY[x.pay]||'',x.a,x.known?x.g:'',x.actual??'',x.asof??''])];fileDownload('card-picker-transactions-'+today()+'.csv','text/csv;charset=utf-8','\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n'));
+}
+function walletBills(){
+ const t=today(),cs=myCards(),m=t.slice(0,7);
+ $('walletBills').innerHTML=cs.length?cs.map(c=>{const b=S.bill[c.id]||{},close=b.c?nextDay(b.c,t):null,due=b.d?nextDay(b.d,t):null,prevDue=due?dayIn(addM(due.slice(0,7),-1),b.d):null,cycle=close?span(t,'期',b.c):m,a=S.log.filter(x=>x.c===c.id&&span(x.d,b.c?'期':'月',b.c)===cycle),row=(d,label)=>'<p>'+label+' '+ymd(d)+' <button type="button" class="txt" data-paid="'+esc(c.id+'|'+d)+'">'+(S.paid[c.id+'|'+d]?'取消已繳':'標記已繳')+'</button>'+(S.paid[c.id+'|'+d]?' <b>✓ 已繳</b>':'')+'</p>';
+  return '<div class="feature-item"><h4>'+esc(c.b+' '+c.n)+'</h4><small>'+(close?'下次結帳 '+ymd(close):'未設定結帳日')+'</small><p>'+(close?'本結帳週期':'本月（估）')+'已記錄 NT$ '+f1(a.reduce((n,x)=>n+x.a,0))+'</p>'+(due?row(due,'下次繳費日')+row(prevDue,'上次繳費日'):'<small>未設定繳費日</small>')+quota(c)+'</div>'
+ }).join(''):'<p class="old">先加入你持有的卡片。</p>';
+}
+function taskPage(){
+ const t=today(),types={reg:'活動登錄',switch:'方案切換',spend:'消費門檻',qual:'資格條件'},map=new Map();
+ for(const c of myCards())for(const r of c.rules.filter(r=>active(r,t)))for(const q of r.q||[]){if(!D.questions[q])continue;const a=map.get(q)||new Set();a.add(c.id);map.set(q,a)}
+ const pending=[...map.keys()].filter(i=>answer(i,t)!==1).length;$('taskSummary').textContent=map.size+' 項目前條件・'+pending+' 項待確認或未達成';
+ const type=$('taskType').value,all=$('taskFilter').value==='all';
+ const a=[...map].filter(([id])=>(!type||D.questions[id].k===type)&&(all||answer(id,t)!==1)).sort((a,b)=>(D.questions[a[0]].k==='reg'?0:1)-(D.questions[b[0]].k==='reg'?0:1));
+ $('taskList').innerHTML=a.length?a.map(([id,cards])=>{const q=D.questions[id],v=answer(id,t);return '<article class="feature-item"><small>'+esc([...cards].map(ownName).join('、'))+' · '+types[q.k]+'</small><h4>'+esc(q.s)+'</h4><p>'+esc(q.t)+'</p><p class="old">狀態：'+(v===1?'已確認達成':v===0?'未達成':'尚未確認')+'</p><div class="feature-actions"><button type="button" class="txt" data-task="'+id+'" data-val="1">已達成</button><button type="button" class="txt" data-task="'+id+'" data-val="0">未達成</button><button type="button" class="txt" data-task="'+id+'" data-val="">清除答案</button></div>'+(q.k==='reg'?'<label class="chk"><input type="checkbox" data-repeat="'+id+'" '+(Object.hasOwn(S.taskMonth,id)?'checked':'')+'>每月重新確認</label>':'')+'<p class="nt">來源：'+[...cards].map(i=>srcs(D.cards.find(c=>c.id===i))).join('、')+'</p></article>'}).join(''):'<p class="old">目前沒有符合的任務。</p>';
+}
+function canonical(r){return JSON.stringify(Object.keys(r).filter(k=>!['s','e'].includes(k)).sort().map(k=>[k,Array.isArray(r[k])?[...r[k]].sort():r[k]]))}
+function diffRules(c,d){
+ const a=c.rules.filter(r=>active(r,plus(d,-1))),b=c.rules.filter(r=>active(r,d)),rest=[...b],old=[];
+ for(const r of a){const i=rest.findIndex(x=>canonical(x)===canonical(r));if(i>=0)rest.splice(i,1);else old.push(r)}
+ return {old,new:rest,noActive:!b.length&&a.length>0}
+}
+function ruleText(r){
+ const places=r.at.map(i=>i==='*'?'一般通路':i==='sea'?'海外':placeName(i)).join('、'),pay=r.pay.map(i=>i==='*'?'不限':i==='phys'?'實體刷卡':PAY[i]||i).join('、');
+ return '<b>'+esc(r.lab)+' '+f1(r.r)+'%</b><small>'+esc(places)+'｜'+esc(pay)+(r.cap?'｜上限 NT$ '+f1(r.cap)+'／'+esc(r.per||'未註明週期'):'')+(r.min?'｜單筆滿 '+f1(r.min):'')+'</small>'+((r.q||[]).length?'<small>條件：'+esc(r.q.map(i=>D.questions[i]?.s||i).join('、'))+'</small>':'')+(r.ex?.length?'<small>排除：'+esc(r.ex.map(placeName).join('、'))+'</small>':'')+(r.dow||r.even?'<small>限定日期／星期（查銀行公告）</small>':'')+(r.n?'<small>'+esc(r.n)+'</small>':'')+'<small>'+esc(r.s||'起日未註明')+' ～ '+esc(r.e||'迄日未註明')+'</small>';
+}
+function changePage(){
+ const d=$('changeDate').value;if(!goodDate(d))return;const cs=$('changeScope').value==='mine'?myCards():D.cards,arr=cs.map(c=>({c,...diffRules(c,d)})).filter(x=>x.old.length||x.new.length);
+ $('changeSummary').textContent=arr.length+' 張卡有規則異動；'+arr.filter(x=>x.noActive).length+' 張卡當天沒有已收錄有效規則。';
+ $('changeList').innerHTML=arr.length?arr.map(x=>'<details class="feature-item"><summary><b>'+esc(x.c.b+' '+x.c.n)+'</b> · '+x.old.length+' 項移出／'+x.new.length+' 項新增'+(x.noActive?' · 尚無有效規則':'')+'</summary>'+(x.old.length?'<h4>前一天有效，當天未見相同規則</h4>'+x.old.map(r=>'<p>'+ruleText(r)+'</p>').join(''):'')+(x.new.length?'<h4>當天新增或內容改變</h4>'+x.new.map(r=>'<p>'+ruleText(r)+'</p>').join(''):'')+'<p class="nt">'+okt(x.c)+' 來源：'+srcs(x.c)+'</p></details>').join(''):'<p class="old">指定日期沒有已建檔的變動。這不代表銀行未發公告。</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;const s=b.dataset;
+ if(s.txedit)return openTxn(s.txedit);
+ if(s.txdelete&&confirm('刪除這筆記錄？刪除後，已記下的上限用量也會扣除。')){S.log=S.log.filter(x=>x.id!==s.txdelete);save();recordPage()}
+ if(s.task&&D.questions[s.task]){setAnswer(s.task,s.val===''?undefined:+s.val);save();taskPage()}
+ if(s.paid){if(S.paid[s.paid])delete S.paid[s.paid];else S.paid[s.paid]=true;save();walletBills()}
+});
+document.addEventListener('change',e=>{const id=e.target.dataset.repeat;if(!id||!D?.questions[id])return;
+ const v=answer(id,today());if(e.target.checked){S.taskMonth[id]=v===undefined?'':today().slice(0,7)}else{delete S.taskMonth[id];if(v===undefined)delete S.ans[id]}save();taskPage();
+});
+function compareInit(){
+ const op=D.cards.map(c=>[c.id,c.b+' '+c.n]),ids=myCards().map(c=>c.id);$('compareA').innerHTML=opt(op,ids[0]||op[0][0]);$('compareB').innerHTML=opt(op,ids[1]||op.find(x=>x[0]!==$('compareA').value)?.[0]);
+ $('comparePlace').innerHTML=D.places.map(c=>'<optgroup label="'+esc(c.n)+'">'+opt(c.p.map(p=>[p.id,p.n]),nowPlace().id)+'</optgroup>').join('');
+ $('compareDate').value=today();$('compareAmount').value=S.amt||'3000';
+ $('comparePay').innerHTML=payOpt(nowPlace(),S.prefs.pay);
+ for(const id of ['compareA','compareB','comparePay','compareDate','compareAmount','comparePlace'])$(id).addEventListener('input',()=>{if(id==='comparePlace')$('comparePay').innerHTML=payOpt(place($('comparePlace').value),$('comparePay').value);compareRender()});compareRender();
+}
+function compareRender(){
+ const d=$('compareDate').value,a=Number($('compareAmount').value),p=place($('comparePlace').value),pay=$('comparePay').value;
+ if(!goodDate(d)||!money(a)||!a||!p){$('compareResult').textContent='請填有效日期、金額與通路。';return}
+ const cs=[$('compareA').value,$('compareB').value].map(id=>D.cards.find(c=>c.id===id));
+ if(cs.some(c=>!c)||cs[0]===cs[1]){$('compareResult').textContent='請選兩張不同的信用卡。';return}
+ const rows=cs.map(c=>{const own=S.cards.includes(c.id),low=best(c,p,d,pay,i=>own&&answer(i,d)===1,a),hi=best(c,p,d,pay,()=>true,a);return {c,own,low,hi}});
+ const both=rows.every(r=>r.low),gap=both?round(Math.abs(rows[0].low.got-rows[1].low.got)):null;
+ $('compareResult').innerHTML='<div class="feature-kpis">'+rows.map(({c,own,low,hi})=>'<div><small>'+esc(c.b+' '+c.n)+'</small><p>'+(own?'依已答條件':'無附加條件')+'</p><strong class="num">'+(low?'NT$ '+f1(low.got):'未確認')+'</strong><p>條件全達成：'+(hi?'NT$ '+f1(hi.got):'未確認')+'</p><small>'+(low?'付款：'+esc(PAY[low.pay])+(low.hit?'・上限已扣抵':''):'沒有可確認的當日規則')+'</small>'+(hi?'<small>最高回饋需：'+esc([...new Set(hi.use.flatMap(r=>r.q||[]))].map(id=>D.questions[id]?.s||id).join('、')||'無附加條件')+'</small>':'')+'<p class="nt">'+srcs(c)+'</p></div>').join('')+'</div>'+(both?'<p><b>已知回饋差額 NT$ '+f1(gap)+'</b> '+(gap?esc(rows[rows[0].low.got>rows[1].low.got?0:1].c.n)+' 較高':'兩卡相同')+'</p>':'<p class="old">至少一張卡無可確認的適用回饋，不能判定差額。</p>')+'<p class="old">最高回饋為各條件皆成立的試算，不保證能同時達成；未扣年費、手續費或點數兌換差異。</p>';
+}
+
+S=upgrade(ls.get('cards.v1',{}));
 (async()=>{try{const r=await fetch('cards.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json()}catch{$('pn').textContent='…';$('panel').innerHTML='<p>資料載入失敗，請重新整理頁面。</p>';return}
  try{localStorage.setItem('t','1');localStorage.removeItem('t')}catch{$('nomem').hidden=false}
  $('fdate').value=date;$('addbox').open=!S.cards.length;$('camt').value=S.amt;$('upd').textContent=`資料整理於 ${ymd(D.updated)}，共 ${D.cards.length} 張卡。`;
- $('cbank').innerHTML=opt([...new Set(D.cards.map(c=>c.b))].map(b=>[b,b]));$('fbank').innerHTML=opt([['','所有銀行'],...[...new Set(D.cards.map(c=>c.b))].map(b=>[b,b])]);bank();tab('find')})();
+ $('cbank').innerHTML=opt([...new Set(D.cards.map(c=>c.b))].map(b=>[b,b]));$('fbank').innerHTML=opt([['','所有銀行'],...[...new Set(D.cards.map(c=>c.b))].map(b=>[b,b])]);bank();initFeatures();fpay=S.prefs.pay;compareInit();tab('find')})();
 }
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
